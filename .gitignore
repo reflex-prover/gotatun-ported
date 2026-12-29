@@ -1,0 +1,5 @@
+# GotaTun reference checkout (scripts/fetch_wg.sh)
+third_party/wg/
+# cargo output of the differential test and the recovery witnesses
+scripts/wg/target/
+__pycache__/

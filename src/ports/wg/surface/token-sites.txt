@@ -1,0 +1,7 @@
+1 ports/wg/index_table.rs: GhostMapAuth::<int,Seq<(nat,u32)>>::new
+1 ports/wg/index_table.rs: GhostSetAuth::<u32>::new
+1 ports/wg/index_table.rs: GhostVarAuth::<Seq<u32>>::new
+1 ports/wg/lock.rs: Turn {
+1 ports/wg/published.rs: Turn::begin
+1 ports/wg/run.rs: Turn::begin
+1 ports/wg/tunn.rs: Turn::begin

@@ -1,0 +1,22 @@
+//! Port of GotaTun's `gotatun-noise` (WireGuard's handshakes and sessions) at 5cd41ce4. Changes: docs/ghost-log/wg/port-audit.md.
+pub mod bytes;
+pub mod contracts;
+pub mod definitions;
+pub mod errors;
+pub mod exec_bridge;
+pub mod handshake;
+pub mod host;
+pub mod index_table;
+pub mod journal;
+pub mod lock;
+pub mod notes;
+pub mod packet;
+pub mod psk;
+pub mod published;
+pub mod ring;
+pub mod run;
+pub mod session;
+pub mod time;
+pub mod timers;
+pub mod tunn;
+pub mod x25519;

@@ -1,0 +1,6006 @@
+{
+ "index history: consume and omit a draw before opening idle tunnels": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/exec_bridge.rs:56:9",
+    "postcondition not satisfied",
+    "r.4.id().before == indices.rolled(), r.4.id().pages == setups@.len(),"
+   ],
+   [
+    "ports/wg/exec_bridge.rs:57:44",
+    "postcondition not satisfied",
+    "r.5@.id() == r.4.id().observation, r.5@@ == r.3@.dice.rolled(),"
+   ]
+  ]
+ },
+ "index history: omit table origin in device": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/exec_bridge.rs:56:9",
+    "postcondition not satisfied",
+    "r.4.id().before == indices.rolled(), r.4.id().pages == setups@.len(),"
+   ]
+  ]
+ },
+ "index history: omit table origin in the theorem": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:1003:20",
+    "assertion failed",
+    "assert(r.0@[0].handshake.index_table.id().before == indices.0.gave());"
+   ],
+   [
+    "ports/wg/published.rs:1011:5",
+    "precondition not satisfied",
+    "read_back(&r.0, &r.4, Tracked(r.5.borrow()), r.3);"
+   ],
+   [
+    "ports/wg/published.rs:970:9",
+    "postcondition not satisfied",
+    "r.4.id().before == indices.0.gave(), r.4.id().pages == setups@.len(),"
+   ]
+  ]
+ },
+ "index history: omit the common table in the theorem": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:1002:20",
+    "assertion failed",
+    "assert(r.0@[0].handshake.index_table.id() == r.0@[1].handshake.index_table.id());"
+   ],
+   [
+    "ports/wg/published.rs:972:9",
+    "postcondition not satisfied",
+    "forall|j: int| 0 <= j < setups@.len() ==> (#[trigger] r.0@[j]).handshake.index_table.id() == r.4.id()"
+   ]
+  ]
+ },
+ "index history: omit the page count in the theorem": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:1005:20",
+    "assertion failed",
+    "assert(r.0@[0].handshake.index_table.id().pages == n);"
+   ],
+   [
+    "ports/wg/published.rs:1011:5",
+    "precondition not satisfied",
+    "read_back(&r.0, &r.4, Tracked(r.5.borrow()), r.3);"
+   ],
+   [
+    "ports/wg/published.rs:970:46",
+    "postcondition not satisfied",
+    "r.4.id().before == indices.0.gave(), r.4.id().pages == setups@.len(),"
+   ]
+  ]
+ },
+ "index history: omit the page key in the theorem": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:1006:20",
+    "assertion failed",
+    "assert(r.0@[0].journal.page@.key() == 0);"
+   ],
+   [
+    "ports/wg/published.rs:1011:5",
+    "precondition not satisfied",
+    "read_back(&r.0, &r.4, Tracked(r.5.borrow()), r.3);"
+   ],
+   [
+    "ports/wg/published.rs:972:9",
+    "postcondition not satisfied",
+    "forall|j: int| 0 <= j < setups@.len() ==> (#[trigger] r.0@[j]).handshake.index_table.id() == r.4.id()"
+   ]
+  ]
+ },
+ "index history: omit the page positions in the theorem": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:1007:20",
+    "assertion failed",
+    "assert(r.3@.places[0] == places(r.0@[0].journal.page@));"
+   ],
+   [
+    "ports/wg/published.rs:1011:5",
+    "precondition not satisfied",
+    "read_back(&r.0, &r.4, Tracked(r.5.borrow()), r.3);"
+   ],
+   [
+    "ports/wg/published.rs:972:9",
+    "postcondition not satisfied",
+    "forall|j: int| 0 <= j < setups@.len() ==> (#[trigger] r.0@[j]).handshake.index_table.id() == r.4.id()"
+   ]
+  ]
+ },
+ "index history: omit the observation identity in the theorem": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:1011:5",
+    "precondition not satisfied",
+    "read_back(&r.0, &r.4, Tracked(r.5.borrow()), r.3);"
+   ],
+   [
+    "ports/wg/published.rs:971:9",
+    "postcondition not satisfied",
+    "r.5@.id() == r.4.id().observation, r.5@@ == r.3@.dice.0.gave(),"
+   ]
+  ]
+ },
+ "index history: omit the final history equality in the theorem": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:1011:5",
+    "precondition not satisfied",
+    "read_back(&r.0, &r.4, Tracked(r.5.borrow()), r.3);"
+   ],
+   [
+    "ports/wg/published.rs:971:44",
+    "postcondition not satisfied",
+    "r.5@.id() == r.4.id().observation, r.5@@ == r.3@.dice.0.gave(),"
+   ]
+  ]
+ },
+ "index history: leave the receipt at the initial sequence": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:712:49",
+    "postcondition not satisfied",
+    "receipt.id() == table.id().observation, receipt@ == d@.dice.rolled(),"
+   ]
+  ]
+ },
+ "index history: skip agreement with the locked observation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:910:13",
+    "postcondition not satisfied",
+    "ensures g.rng.rolled() == d.dice.rolled(),"
+   ],
+   [
+    "ports/wg/published.rs:913:17",
+    "assertion failed",
+    "implies (#[trigger] g.book@@[p][i]).0 < g.observed@@.len() by {"
+   ]
+  ]
+ },
+ "index history: project values instead of positions on journal pages": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/definitions.rs:347:9",
+    "postcondition not satisfied",
+    "places(a) == a.value().map_values(|x: (nat, u32)| x.0),"
+   ]
+  ]
+ },
+ "index history: permit a longer generator history with unchanged pages": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:910:13",
+    "postcondition not satisfied",
+    "ensures g.rng.rolled() == d.dice.rolled(),"
+   ]
+  ]
+ },
+ "index history: construct a second receipt authority": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:188",
+    "not in surface/token-sites.txt: 2 ports/wg/index_table.rs: GhostVarAuth::<Seq<u32>>::new",
+    "let tracked (observed, receipt) = GhostVarAuth::<Seq<u32>>::new(rng.rolled());"
+   ]
+  ]
+ },
+ "opening trace: replace None before an overwriting setter": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/exec_bridge.rs:114:9",
+    "postcondition not satisfied",
+    "forall|j: int| 0 <= j < setups@.len() ==> (#[trigger] r.2@.tunnels[0][j]).settings() == chosen(setups@[j], seq![], j),"
+   ]
+  ]
+ },
+ "opening trace: omit the setup equality in device": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/exec_bridge.rs:50:9",
+    "postcondition not satisfied",
+    "forall|j: int| 0 <= j < setups@.len() ==> (#[trigger] r.2@.tunnels[0][j]).settings() == chosen(setups@[j], seq![], j),"
+   ]
+  ]
+ },
+ "opening trace: omit the setup equality in the theorem": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:962:9",
+    "postcondition not satisfied",
+    "forall|j: int| 0 <= j < setups@.len() ==> (#[trigger] r.2@.tunnels[0][j]).settings() == chosen(setups@[j], seq![], j),"
+   ]
+  ]
+ },
+ "definition: logged omits the journal invariant": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/definitions.rs:159:9",
+    "postcondition not satisfied",
+    "logged(j, opened, es) == ({"
+   ]
+  ]
+ },
+ "definition: the journal invariant omits numbering": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/definitions.rs:282:9",
+    "postcondition not satisfied",
+    "j.inv() == (j.kept() && j.numbered()),"
+   ]
+  ]
+ },
+ "definition: did drops the growth relation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/definitions.rs:300:9",
+    "postcondition not satisfied",
+    "j.did(old, es) == (j.inv() && j.grew(old, es)),"
+   ]
+  ]
+ },
+ "definition: growth permits a change of page": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/definitions.rs:301:9",
+    "postcondition not satisfied",
+    "j.grew(old, es) == ({"
+   ]
+  ]
+ },
+ "definition: growth loses the log prefix": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/definitions.rs:301:9",
+    "postcondition not satisfied",
+    "j.grew(old, es) == ({"
+   ]
+  ]
+ },
+ "definition: ok omits the statistics invariant": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/definitions.rs:541:9",
+    "postcondition not satisfied",
+    "t.ok() == (t.journal.inv() && t.wf() && t.state_match() && t.notes_ok()),"
+   ]
+  ]
+ },
+ "definition: openings require an extra steady reading": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/definitions.rs:72:9",
+    "postcondition not satisfied",
+    "opened_right(setups, n, t, h0, h1) == ({"
+   ]
+  ]
+ },
+ "definition: allocation omits skipped draws": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/definitions.rs:179:9",
+    "postcondition not satisfied",
+    "draws_right(d, before, all) == ({"
+   ]
+  ]
+ },
+ "device trace: change the initiator flag in call after a refusal": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:303:9",
+    "postcondition not satisfied",
+    "got matches Got::Handled(TunnResult::Err(_)) ==> *t == (Tunn { journal: t.journal, ..*old(t) }),"
+   ]
+  ]
+ },
+ "device trace: redate the current attempt after separation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:691:12",
+    "assertion failed",
+    "assert(x == post);"
+   ]
+  ]
+ },
+ "device trace: drop the last round trip after separation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:688:12",
+    "assertion failed",
+    "assert(x == post);"
+   ]
+  ]
+ },
+ "device trace: change a timer on refusal before recording the row": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:701:16",
+    "assertion failed",
+    "assert(concrete_step(v0, v@, (j, op), got, es, h0, *host));"
+   ]
+  ]
+ },
+ "device trace: omit the dispatch refusal frame": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:359:16",
+    "assertion failed",
+    "assert(got matches Got::Handled(TunnResult::Err(_)) ==> *t == (Tunn { journal: t.journal, ..*old(t) }));"
+   ]
+  ]
+ },
+ "device trace: omit the step refusal frame": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/published.rs:1035:9",
+    "postcondition not satisfied",
+    "concrete_step(v, w, request, got, es, h0, h1) == ({"
+   ],
+   [
+    "ports/wg/published.rs:1068:13",
+    "postcondition not satisfied",
+    "ensures ({"
+   ]
+  ]
+ },
+ "device trace: omit the concrete history from the theorem": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:960:9",
+    "postcondition not satisfied",
+    "concrete_run(ops@, r.1@, r.2@, r.0@),"
+   ]
+  ]
+ },
+ "the theorem omits the width of the state trace": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:957:9",
+    "postcondition not satisfied",
+    "forall|k: int| 0 <= k <= ops@.len() ==> (#[trigger] r.2@.states[k]).len() == setups@.len(),"
+   ],
+   [
+    "ports/wg/published.rs:995:16",
+    "assertion failed",
+    "assert(t.states[m as int].len() == n);"
+   ]
+  ]
+ },
+ "a data message goes out with no record": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:788:17",
+    "precondition not satisfied",
+    "ring::change(t0.sessions@, t0.timers.session_timers@, t0.handshake.index_table.id(), s0.sessions, slot, x, y);"
+   ]
+  ]
+ },
+ "a response goes out, and the record is of a refusal": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:887:9",
+    "precondition not satisfied",
+    "self.journal.act(Ghost(Event::Refuse { m: Wire::Initiation(m) }));"
+   ],
+   [
+    "ports/wg/tunn.rs:890:20",
+    "assertion failed",
+    "assert(self.s().sessions[packet.sender_idx].since == t0.timers.at(TimeCurrent));"
+   ]
+  ]
+ },
+ "an action is recorded without its guard": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/journal.rs:174:9",
+    "precondition not satisfied",
+    "self.pass(Ghost(e));"
+   ]
+  ]
+ },
+ "one response is recorded twice": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:898:9",
+    "precondition not satisfied",
+    "self.journal.act(Ghost(e));"
+   ],
+   [
+    "ports/wg/tunn.rs:901:13",
+    "precondition not satisfied",
+    "self.created(t0, x, self.s().sessions[packet.sender_idx], slot as int, gone);"
+   ]
+  ]
+ },
+ "what comes in is not recorded as received": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/journal.rs:200:13",
+    "postcondition not satisfied",
+    "self.kept(), self.grew(*old(self), seq![e]), self.state() == advance(old(self).state(), e), self.events() == old(self).events().push(e),"
+   ]
+  ]
+ },
+ "what goes out is not recorded as sent": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/journal.rs:200:13",
+    "postcondition not satisfied",
+    "self.kept(), self.grew(*old(self), seq![e]), self.state() == advance(old(self).state(), e), self.events() == old(self).events().push(e),"
+   ]
+  ]
+ },
+ "the log says that a response went out, and the caller gets nothing": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:851:17",
+    "postcondition not satisfied",
+    "ensures self.handled(*old(self), *old(host), *host, Wire::Initiation(p@), r),"
+   ]
+  ]
+ },
+ "a packet of the peer is opened, and the caller gets an empty one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1045:17",
+    "postcondition not satisfied",
+    "ensures self.handled(*old(self), *host, *host, Wire::Data(packet@), r),"
+   ]
+  ]
+ },
+ "a queued packet is taken from the queue and dropped": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1244:13",
+    "postcondition not satisfied",
+    "self.ready(*host), self.ran(*old(self), *old(host), *host),"
+   ],
+   [
+    "ports/wg/tunn.rs:1245:13",
+    "postcondition not satisfied",
+    "if old(self).s().waiting.len() == 0 { self.done(*old(self)).len() == 0 && r is None } else {"
+   ]
+  ]
+ },
+ "a message is refused without a word to the log": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:809:32",
+    "postcondition not satisfied",
+    "self.ready(*host), self.ran(*old(self), *old(host), *host), took(old(self).s(), packet@, self.done(*old(self)), r),"
+   ],
+   [
+    "ports/wg/tunn.rs:827:21",
+    "precondition not satisfied",
+    "self.noted(*old(self), Event::Refuse { m: w }, 0, 0);"
+   ]
+  ]
+ },
+ "the initiation does not mix in the responder's static key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1097:13",
+    "postcondition not satisfied",
+    "self.offered(*old(self), r.0, host.drawn().last(), r.1@), self.state->InitSent_0.time_sent.t == host.clock(),"
+   ]
+  ]
+ },
+ "the initiation's hash leaves out the ephemeral key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1097:13",
+    "postcondition not satisfied",
+    "self.offered(*old(self), r.0, host.drawn().last(), r.1@), self.state->InitSent_0.time_sent.t == host.clock(),"
+   ]
+  ]
+ },
+ "the static key is sealed with nonce 1": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1097:13",
+    "postcondition not satisfied",
+    "self.offered(*old(self), r.0, host.drawn().last(), r.1@), self.state->InitSent_0.time_sent.t == host.clock(),"
+   ]
+  ]
+ },
+ "the timestamp is sealed under the key of the static key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1097:13",
+    "postcondition not satisfied",
+    "self.offered(*old(self), r.0, host.drawn().last(), r.1@), self.state->InitSent_0.time_sent.t == host.clock(),"
+   ]
+  ]
+ },
+ "the initiation carries our ephemeral private key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1097:13",
+    "postcondition not satisfied",
+    "self.offered(*old(self), r.0, host.drawn().last(), r.1@), self.state->InitSent_0.time_sent.t == host.clock(),"
+   ]
+  ]
+ },
+ "the timestamp leaves out the time at which the tunnel was made": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:164:17",
+    "postcondition not satisfied",
+    "ensures r@ == tai64n(self.date(host.clock())), host.clock() < horizon(), only_looked(*old(host), *host, 1),"
+   ]
+  ]
+ },
+ "the label of TAI64 is left out of the timestamp": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:176:20",
+    "assertion failed",
+    "assert(octets@ =~= tai64n(stamp as nat));"
+   ]
+  ]
+ },
+ "the response does not mix in the preshared key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1200:13",
+    "postcondition not satisfied",
+    "r.0@ == response(old(self).id(), m, r.0.sender_idx, host.drawn().last(), old(self).cookies.cookie()),"
+   ],
+   [
+    "ports/wg/handshake.rs:1202:72",
+    "postcondition not satisfied",
+    "self.apart(r.0.sender_idx), r.1.sending_index == m.sender, (r.1.receiver@, r.1.sender@) == responder_keys(old(self).id(), m, host.drawn().last()),"
+   ]
+  ]
+ },
+ "the response does not prove who sends it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1200:13",
+    "postcondition not satisfied",
+    "r.0@ == response(old(self).id(), m, r.0.sender_idx, host.drawn().last(), old(self).cookies.cookie()),"
+   ],
+   [
+    "ports/wg/handshake.rs:1202:72",
+    "postcondition not satisfied",
+    "self.apart(r.0.sender_idx), r.1.sending_index == m.sender, (r.1.receiver@, r.1.sender@) == responder_keys(old(self).id(), m, host.drawn().last()),"
+   ]
+  ]
+ },
+ "the responder's two keys are exchanged": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1202:72",
+    "postcondition not satisfied",
+    "self.apart(r.0.sender_idx), r.1.sending_index == m.sender, (r.1.receiver@, r.1.sender@) == responder_keys(old(self).id(), m, host.drawn().last()),"
+   ]
+  ]
+ },
+ "the initiator's two keys are exchanged": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:874:13",
+    "postcondition not satisfied",
+    "if !old(self).pending().contains_key(packet@.receiver) { r == Err::<Session<R>, WireGuardError>(WireGuardError::UnexpectedPacket) && *self == *old(self) } else {"
+   ]
+  ]
+ },
+ "the initiator's session names its own index as the peer's": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:874:13",
+    "postcondition not satisfied",
+    "if !old(self).pending().contains_key(packet@.receiver) { r == Err::<Session<R>, WireGuardError>(WireGuardError::UnexpectedPacket) && *self == *old(self) } else {"
+   ]
+  ]
+ },
+ "mac1 is keyed for ourselves": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1036:13",
+    "postcondition not satisfied",
+    "packet@ == with_macs_first(Initiation { mac1: seq![], mac2: seq![], ..old(packet)@ }, old(self).id().peer, old(self).cookies.cookie()),"
+   ]
+  ]
+ },
+ "mac2 leaves out mac1": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1036:13",
+    "postcondition not satisfied",
+    "packet@ == with_macs_first(Initiation { mac1: seq![], mac2: seq![], ..old(packet)@ }, old(self).id().peer, old(self).cookies.cookie()),"
+   ]
+  ]
+ },
+ "a cookie is not used for the response": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1061:13",
+    "postcondition not satisfied",
+    "packet@ == with_macs_second(Response { mac1: seq![], mac2: seq![], ..old(packet)@ }, old(self).id().peer, old(self).cookies.cookie()),"
+   ]
+  ]
+ },
+ "the last index and mac1 are not kept for a cookie": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1038:66",
+    "postcondition not satisfied",
+    "self.cookies.cookie() == old(self).cookies.cookie(), self.cookies.asked() == Some((local_index, packet.mac1@)), self.same_party(*old(self)),"
+   ]
+  ]
+ },
+ "the octets of a data message's nonce are in the other order": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/bytes.rs:52:12",
+    "assertion failed",
+    "assert(n@ =~= nonce(counter));"
+   ]
+  ]
+ },
+ "the ephemeral key that is kept is not the one that was sent": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1095:56",
+    "postcondition not satisfied",
+    "old(host).clock() <= r.1@ <= host.clock(), host.drawn() == old(host).drawn().push(host.drawn().last()), r.1@ < horizon(),"
+   ],
+   [
+    "ports/wg/handshake.rs:1097:13",
+    "postcondition not satisfied",
+    "self.offered(*old(self), r.0, host.drawn().last(), r.1@), self.state->InitSent_0.time_sent.t == host.clock(),"
+   ]
+  ]
+ },
+ "an initiation of any peer is taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:769:13",
+    "postcondition not satisfied",
+    "match judge_initiation(old(self).id(), old(self).latest(), packet@) {"
+   ],
+   [
+    "ports/wg/handshake.rs:769:13",
+    "postcondition not satisfied",
+    "match judge_initiation(old(self).id(), old(self).latest(), packet@) {"
+   ]
+  ]
+ },
+ "an initiation is taken twice": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:769:13",
+    "postcondition not satisfied",
+    "match judge_initiation(old(self).id(), old(self).latest(), packet@) {"
+   ]
+  ]
+ },
+ "an initiation is taken again at the same timestamp": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:220:17",
+    "postcondition not satisfied",
+    "ensures r == (self.num() > other.num()),"
+   ]
+  ]
+ },
+ "the greatest timestamp is not kept": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:769:13",
+    "postcondition not satisfied",
+    "match judge_initiation(old(self).id(), old(self).latest(), packet@) {"
+   ]
+  ]
+ },
+ "a refused initiation moves the greatest timestamp": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:769:13",
+    "postcondition not satisfied",
+    "match judge_initiation(old(self).id(), old(self).latest(), packet@) {"
+   ]
+  ]
+ },
+ "a replay is told as a wrong key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:769:13",
+    "postcondition not satisfied",
+    "match judge_initiation(old(self).id(), old(self).latest(), packet@) {"
+   ]
+  ]
+ },
+ "an initiation that does not open is dropped in silence": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:851:17",
+    "postcondition not satisfied",
+    "ensures self.handled(*old(self), *old(host), *host, Wire::Initiation(p@), r),"
+   ]
+  ]
+ },
+ "a response is taken without its proof": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:874:13",
+    "postcondition not satisfied",
+    "if !old(self).pending().contains_key(packet@.receiver) { r == Err::<Session<R>, WireGuardError>(WireGuardError::UnexpectedPacket) && *self == *old(self) } else {"
+   ]
+  ]
+ },
+ "a response to any index is taken for the last initiation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:874:13",
+    "postcondition not satisfied",
+    "if !old(self).pending().contains_key(packet@.receiver) { r == Err::<Session<R>, WireGuardError>(WireGuardError::UnexpectedPacket) && *self == *old(self) } else {"
+   ],
+   [
+    "ports/wg/handshake.rs:891:16",
+    "assertion failed",
+    "assert(p == Pending { secret: state.ephemeral_private@, at: Transcript { hash: state.hash@, chain: state.chaining_key@ } });"
+   ]
+  ]
+ },
+ "a response to the initiation before the last is not taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:874:13",
+    "postcondition not satisfied",
+    "if !old(self).pending().contains_key(packet@.receiver) { r == Err::<Session<R>, WireGuardError>(WireGuardError::UnexpectedPacket) && *self == *old(self) } else {"
+   ]
+  ]
+ },
+ "the wrong one of two handshakes ends with a response": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:874:13",
+    "postcondition not satisfied",
+    "if !old(self).pending().contains_key(packet@.receiver) { r == Err::<Session<R>, WireGuardError>(WireGuardError::UnexpectedPacket) && *self == *old(self) } else {"
+   ],
+   [
+    "ports/wg/handshake.rs:874:13",
+    "postcondition not satisfied",
+    "if !old(self).pending().contains_key(packet@.receiver) { r == Err::<Session<R>, WireGuardError>(WireGuardError::UnexpectedPacket) && *self == *old(self) } else {"
+   ]
+  ]
+ },
+ "a cookie for another index is taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:996:13",
+    "postcondition not satisfied",
+    "match judge_cookie(old(self).id(), old(self).cookies.asked(), packet@) {"
+   ],
+   [
+    "ports/wg/handshake.rs:996:13",
+    "postcondition not satisfied",
+    "match judge_cookie(old(self).id(), old(self).cookies.asked(), packet@) {"
+   ]
+  ]
+ },
+ "a cookie is opened without mac1": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:996:13",
+    "postcondition not satisfied",
+    "match judge_cookie(old(self).id(), old(self).cookies.asked(), packet@) {"
+   ],
+   [
+    "ports/wg/handshake.rs:996:13",
+    "postcondition not satisfied",
+    "match judge_cookie(old(self).id(), old(self).cookies.asked(), packet@) {"
+   ]
+  ]
+ },
+ "a cookie is opened under the label of mac1": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:996:13",
+    "postcondition not satisfied",
+    "match judge_cookie(old(self).id(), old(self).cookies.asked(), packet@) {"
+   ],
+   [
+    "ports/wg/handshake.rs:996:13",
+    "postcondition not satisfied",
+    "match judge_cookie(old(self).id(), old(self).cookies.asked(), packet@) {"
+   ]
+  ]
+ },
+ "a cookie is told as taken, and not kept": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:996:13",
+    "postcondition not satisfied",
+    "match judge_cookie(old(self).id(), old(self).cookies.asked(), packet@) {"
+   ]
+  ]
+ },
+ "whose initiation it is, before the key inside is opened": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:382:13",
+    "postcondition not satisfied",
+    "ensures match open(static_key(packet@.ephemeral, dh(static_private@, packet@.ephemeral)), nonce(0), packet@.statik, static_auth(static_public@, packet@.ephemeral)) {"
+   ]
+  ]
+ },
+ "the send counter has no limit (fixed upstream in e4360e78)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:496:13",
+    "postcondition not satisfied",
+    "old(self).sending_key_counter >= message_limit() ==> r == Err::<WgData, Packet>(packet) && *self == *old(self),"
+   ],
+   [
+    "ports/wg/session.rs:506:9",
+    "possible arithmetic underflow/overflow",
+    "self.sending_key_counter += 1;"
+   ]
+  ]
+ },
+ "the send counter has 32 bits (fixed upstream in f20a1a3a)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:497:13",
+    "postcondition not satisfied",
+    "old(self).sending_key_counter < message_limit() ==> (r matches Ok(d) && d@ == (Data {"
+   ]
+  ]
+ },
+ "the send counter does not move": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:497:13",
+    "postcondition not satisfied",
+    "old(self).sending_key_counter < message_limit() ==> (r matches Ok(d) && d@ == (Data {"
+   ]
+  ]
+ },
+ "data goes out with the index of the receiver's peer": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:497:13",
+    "postcondition not satisfied",
+    "old(self).sending_key_counter < message_limit() ==> (r matches Ok(d) && d@ == (Data {"
+   ]
+  ]
+ },
+ "data is sealed under the key for receiving": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:497:13",
+    "postcondition not satisfied",
+    "old(self).sending_key_counter < message_limit() ==> (r matches Ok(d) && d@ == (Data {"
+   ]
+  ]
+ },
+ "the counter outside is not the one inside": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:497:13",
+    "postcondition not satisfied",
+    "old(self).sending_key_counter < message_limit() ==> (r matches Ok(d) && d@ == (Data {"
+   ]
+  ]
+ },
+ "a counter at the limit is received": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:545:9",
+    "precondition not satisfied",
+    "self.receiving_counter_quick_check(counter, Ghost(x))?;"
+   ],
+   [
+    "ports/wg/session.rs:558:9",
+    "precondition not satisfied",
+    "self.receiving_counter_mark(counter, Ghost(x))?;"
+   ]
+  ]
+ },
+ "a counter is not looked up before the message is opened": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ],
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ],
+   [
+    "ports/wg/session.rs:560:9",
+    "precondition not satisfied",
+    "self.receiving_counter_mark(counter, Ghost(x))?;"
+   ]
+  ]
+ },
+ "a counter is not marked as received": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ]
+  ]
+ },
+ "a counter is marked before the message opens": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ],
+   [
+    "ports/wg/session.rs:562:9",
+    "precondition not satisfied",
+    "self.receiving_counter_mark(counter, Ghost(x))?;"
+   ]
+  ]
+ },
+ "a repeated counter is taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:215:17",
+    "postcondition not satisfied",
+    "ensures match r {"
+   ]
+  ]
+ },
+ "a counter that is too old is taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:215:17",
+    "postcondition not satisfied",
+    "ensures match r {"
+   ]
+  ]
+ },
+ "the window is one word smaller": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:215:17",
+    "postcondition not satisfied",
+    "ensures match r {"
+   ]
+  ]
+ },
+ "counters that were skipped keep the bits of older ones": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:303:21",
+    "precondition not satisfied",
+    "kept_word(b, was, self.bitmap@, n, i as int, counter as int);"
+   ]
+  ]
+ },
+ "the last counters that were skipped keep the bits of older ones": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:317:25",
+    "precondition not satisfied",
+    "proof { kept_bit(b, was, self.bitmap@, n, i as int, counter as int); }"
+   ]
+  ]
+ },
+ "a jump ahead leaves the whole window as it was": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:275:80",
+    "invariant not satisfied at end of loop body",
+    "self.next == n, self.receive_cnt == old(self).receive_cnt, forall|w: int| 0 <= w < c ==> self.bitmap@[w] == 0,"
+   ]
+  ]
+ },
+ "data is opened under the key for sending": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ],
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ]
+  ]
+ },
+ "data that does not open is told as repeated": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ]
+  ]
+ },
+ "data is opened under the session in use, whatever its index": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1091:17",
+    "invariant not satisfied at end of loop body",
+    "found is None ==> forall|j: int| 0 <= j < i ==> !ring::named(#[trigger] self.sessions@[j], r_idx),"
+   ],
+   [
+    "ports/wg/tunn.rs:1092:17",
+    "invariant not satisfied at end of loop body",
+    "found matches Some(j) ==> j < 8 && ring::named(self.sessions@[j as int], r_idx),"
+   ]
+  ]
+ },
+ "data for an unknown index is not told": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1075:17",
+    "postcondition not satisfied",
+    "ensures match judge_data(old(self).s(), packet@) {"
+   ]
+  ]
+ },
+ "the peer's data never moves us to its session": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1133:20",
+    "assertion failed",
+    "assert(self.s() =~= self.state());"
+   ]
+  ]
+ },
+ "late data moves us back to an older session": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:989:13",
+    "postcondition not satisfied",
+    "({"
+   ]
+  ]
+ },
+ "a new session does not get the time at which it was made": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:440:13",
+    "postcondition not satisfied",
+    "self.timers.session_timers@ == old(self).timers.session_timers@.update(session_idx as int % 8, old(self).timers.timers@[0]),"
+   ]
+  ]
+ },
+ "a session is kept for a second more": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:492:17",
+    "invariant not satisfied at end of loop body",
+    "forall|j: int| i <= j < 8 ==> #[trigger] self.sessions@[j] == old(self).sessions@[j] && self.timers.session_timers@[j] == old(self).timers.session_timers@[j],"
+   ],
+   [
+    "ports/wg/timers.rs:507:24",
+    "assertion failed",
+    "assert(self.sessions@ =~= if gone { a.update(k, None) } else { a });"
+   ]
+  ]
+ },
+ "an old session is timed anew, and stays": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:504:24",
+    "assertion failed",
+    "assert(self.sessions@ =~= if gone { a.update(k, None) } else { a });"
+   ]
+  ]
+ },
+ "the timers do not look at the sessions": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:574:13",
+    "precondition not satisfied",
+    "clock_on(t0.timers, tc, self.timers, now);"
+   ],
+   [
+    "ports/wg/timers.rs:575:13",
+    "precondition not satisfied",
+    "self.after_ageing(t0, h1.clock(), now);"
+   ]
+  ]
+ },
+ "the timers forget the time": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:574:13",
+    "precondition not satisfied",
+    "clock_on(t0.timers, tc, self.timers, now);"
+   ],
+   [
+    "ports/wg/timers.rs:575:13",
+    "precondition not satisfied",
+    "self.after_ageing(t0, h1.clock(), now);"
+   ]
+  ]
+ },
+ "the clock goes back": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:311:17",
+    "postcondition not satisfied",
+    "ensures d == elapsed(host.clock(), self.time_started.t as nat, self.at(TimeCurrent)), only_looked(*old(host), *host, 1),"
+   ]
+  ]
+ },
+ "keys are kept past nine minutes": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:719:13",
+    "precondition not satisfied",
+    "self.clocked(t0, h0, h2, e);"
+   ],
+   [
+    "ports/wg/timers.rs:726:21",
+    "precondition not satisfied",
+    "proof { timers_end(t0, t2, *self, h0, h2, *host, e, self.done(t2), r); }"
+   ]
+  ]
+ },
+ "an attempt goes on past 90 seconds": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:719:13",
+    "precondition not satisfied",
+    "self.clocked(t0, h0, h2, e);"
+   ],
+   [
+    "ports/wg/timers.rs:726:21",
+    "precondition not satisfied",
+    "proof { timers_end(t0, t2, *self, h0, h2, *host, e, self.done(t2), r); }"
+   ]
+  ]
+ },
+ "giving up is not told": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:530:13",
+    "postcondition not satisfied",
+    "self.ready(*host), self.ran(*old(self), *old(host), *host),"
+   ],
+   [
+    "ports/wg/timers.rs:530:32",
+    "postcondition not satisfied",
+    "self.ready(*host), self.ran(*old(self), *old(host), *host),"
+   ]
+  ]
+ },
+ "a cookie is used for as long as one likes": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:608:254",
+    "assertion failed",
+    "proof { still_timely(t0.handshake, self.handshake, h0.clock(), h1.clock()); none_new(t0.handshake, self.handshake, h0.clock()); forgotten(t1.timers, t1.timers); assert(self.sees(u)) by { assert(self.handshake.pending() == t.pending); assert((State { seen: u.seen, sessions: u.sessions, made: u.made, past: u.past, ..self.state() }) =~= u); } }"
+   ]
+  ]
+ },
+ "the timers send an octet where nothing is due": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:732:21",
+    "precondition not satisfied",
+    "let r = self.dangerously_handle_outgoing_packet("
+   ]
+  ]
+ },
+ "a second attempt does not start its own 90 seconds": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1213:20",
+    "assertion failed",
+    "assert(self.s() =~= self.state());"
+   ]
+  ]
+ },
+ "a retry starts the 90 seconds again": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1215:20",
+    "assertion failed",
+    "assert(self.s() =~= self.state());"
+   ]
+  ]
+ },
+ "a reset keeps the sessions": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:461:13",
+    "postcondition not satisfied",
+    "vacant(self.sessions@), self.packet_queue@.len() == 0, self.timers.wf(), self.timers.session_timers == old(self).timers.session_timers,"
+   ]
+  ]
+ },
+ "a reset keeps the handshake under way": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:588:20",
+    "assertion failed",
+    "assert(self.handshake.pending() =~= Map::empty());"
+   ],
+   [
+    "ports/wg/tunn.rs:590:20",
+    "assertion failed",
+    "assert(self.s() =~= self.state());"
+   ]
+  ]
+ },
+ "a new private key keeps the sessions": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:620:13",
+    "precondition not satisfied",
+    "ring::none(self.sessions@, self.timers.session_timers@, self.handshake.index_table.id());"
+   ]
+  ]
+ },
+ "a new private key keeps the shared secret of the old one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:483:17",
+    "postcondition not satisfied",
+    "ensures self.wf(), self.preshared_key == old(self).preshared_key, self.id() == (Identity { secret: static_private@, public: static_public@, ..old(self).id() }),"
+   ]
+  ]
+ },
+ "a new preshared key is not used": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:712:24",
+    "postcondition not satisfied",
+    "self.wf(), self.params.preshared_key == preshared_key, self.id() == (Identity { psk: self.id().psk, ..old(self).id() }),"
+   ]
+  ]
+ },
+ "a packet that cannot be sent is dropped": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1289:20",
+    "assertion failed",
+    "assert(self.s().waiting == self.state().waiting);"
+   ]
+  ]
+ },
+ "the newest packet goes out first": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1300:13",
+    "postcondition not satisfied",
+    "match p {"
+   ],
+   [
+    "ports/wg/tunn.rs:1306:16",
+    "assertion failed",
+    "assert(p is Some ==> self.packet_queue@ =~= old(self).packet_queue@.skip(1));"
+   ]
+  ]
+ },
+ "the queue holds a packet fewer": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1290:20",
+    "assertion failed",
+    "assert(self.s().waiting == self.state().waiting);"
+   ]
+  ]
+ },
+ "a packet is not padded": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1358:12",
+    "assertion failed",
+    "assert(packet@ =~= pad(p, tun_mtu as nat));"
+   ]
+  ]
+ },
+ "a packet is padded past the MTU": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1359:12",
+    "assertion failed",
+    "assert(packet@ =~= pad(p, tun_mtu as nat));"
+   ]
+  ]
+ },
+ "a packet longer than the MTU is cut": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1359:12",
+    "assertion failed",
+    "assert(packet@ =~= pad(p, tun_mtu as nat));"
+   ]
+  ]
+ },
+ "a packet is padded with ones": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1359:12",
+    "assertion failed",
+    "assert(packet@ =~= pad(p, tun_mtu as nat));"
+   ]
+  ]
+ },
+ "a packet waits, and no handshake is begun": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:723:77",
+    "postcondition not satisfied",
+    "ensures self.ready(*host), self.ran(*old(self), *old(host), *host), sent_or_waits(old(self).s(), from, self.done(*old(self)), r), self.stays(*old(self)),"
+   ],
+   [
+    "ports/wg/tunn.rs:744:21",
+    "precondition not satisfied",
+    "then(t0, t1, *self, h0, h0, *host);"
+   ]
+  ]
+ },
+ "an index that is in use is given out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:145:37",
+    "precondition not satisfied",
+    "let tracked token = g.tokens.borrow_mut().insert(idx);"
+   ]
+  ]
+ },
+ "nothing shows that two tunnels share no index": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:288:13",
+    "invariant not satisfied at end of loop body",
+    "forall|k: int| 0 <= k < m ==> apart(x.s(), (#[trigger] v@[k]).s()),"
+   ]
+  ]
+ },
+ "the driver gives back another answer than the call's": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:822:13",
+    "invariant not satisfied at end of loop body",
+    "concrete_run(all, gots@, t, v@), t.tunnels[0] == old(v)@,"
+   ],
+   [
+    "ports/wg/run.rs:823:13",
+    "invariant not satisfied at end of loop body",
+    "forall|k: int| 0 <= k < i ==> #[trigger] call_right(all, gots@, t, k),"
+   ]
+  ]
+ },
+ "the driver makes a call on the next tunnel": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:664:29",
+    "possible arithmetic underflow/overflow",
+    "let mut x = v.remove(if j + 1 < v.len() { j + 1 } else { j });"
+   ],
+   [
+    "ports/wg/run.rs:671:20",
+    "assertion failed",
+    "assert(v@[m] == v0[k]);"
+   ]
+  ]
+ },
+ "a preshared key is viewed as none": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/published.rs:335:9",
+    "postcondition not satisfied",
+    "t.opened[j]->Open_id == (Identity {"
+   ],
+   [
+    "ports/wg/published.rs:533:9",
+    "postcondition not satisfied",
+    "t.s().id.psk == if t.handshake.params.preshared_key is Some { t.handshake.params.preshared_key->Some_0.0@ } else { zeros(32) },"
+   ],
+   [
+    "ports/wg/published.rs:59:47",
+    "postcondition not satisfied",
+    "p@ == p.buf@, s@ == s.0@, q@ == q.0@, k@ == k.0@,"
+   ]
+  ]
+ },
+ "a data message is viewed without its counter": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/wg/definitions.rs:467:9",
+    "postcondition not satisfied",
+    "data@ == (Data { receiver: data.header.receiver_idx, counter: data.header.counter, packet: data.encrypted_encapsulated_packet_and_tag@ }),"
+   ],
+   [
+    "ports/wg/published.rs:58:9",
+    "postcondition not satisfied",
+    "WgKind::Data(d)@ == Wire::Data(Data { receiver: d.header.receiver_idx, counter: d.header.counter, packet: d.encrypted_encapsulated_packet_and_tag@ }),"
+   ],
+   [
+    "ports/wg/session.rs:497:13",
+    "postcondition not satisfied",
+    "old(self).sending_key_counter < message_limit() ==> (r matches Ok(d) && d@ == (Data {"
+   ],
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ],
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ]
+  ]
+ },
+ "a response is viewed without mac2": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:55:9",
+    "postcondition not satisfied",
+    "WgKind::HandshakeResp(b)@ == Wire::Response(Response {"
+   ]
+  ]
+ },
+ "a replay and a wrong key are one and the same to the claim": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:188:9",
+    "postcondition not satisfied",
+    "why(WireGuardError::WrongTai64nTimestamp) == Some(Why::Replayed), why(WireGuardError::UnexpectedPacket) == Some(Why::Unexpected),"
+   ],
+   [
+    "ports/wg/published.rs:195:9",
+    "postcondition not satisfied",
+    "forall|e: WireGuardError, f: WireGuardError| why(e) is Some && why(e) == why(f) ==> e == f,"
+   ]
+  ]
+ },
+ "the claim forgets what the caller is given": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:286:9",
+    "postcondition not satisfied",
+    "took(s, w, es, r) == ({"
+   ]
+  ]
+ },
+ "the claim forgets why a message is refused": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:203:9",
+    "postcondition not satisfied",
+    "why(e) matches Some(y) ==> given(TunnResult::Err(e)) == seq![Msg::Refused(y)],"
+   ]
+  ]
+ },
+ "the claim forgets that the timers tell when they give up": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:268:9",
+    "postcondition not satisfied",
+    "es.len() > 0 && es[0] is Clock && advance(s, es[0]).gave_up ==> timers_ran(s, es, r) == ({"
+   ]
+  ]
+ },
+ "the claim forgets where the ephemeral keys come from": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:234:9",
+    "postcondition not satisfied",
+    "fed(es, a, b) == ({"
+   ]
+  ]
+ },
+ "the claim forgets that nobody asked for the time of day": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:234:9",
+    "postcondition not satisfied",
+    "fed(es, a, b) == ({"
+   ]
+  ]
+ },
+ "the claim forgets that nobody waited for the clock": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:234:9",
+    "postcondition not satisfied",
+    "fed(es, a, b) == ({"
+   ]
+  ]
+ },
+ "the claim forgets how often the clock was read when the tunnels were opened": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:342:9",
+    "postcondition not satisfied",
+    "b.looks() == a.looks() + n + n,"
+   ]
+  ]
+ },
+ "the claim forgets the numbers that were passed over": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:731:12",
+    "assertion failed",
+    "assert(accounted(d.dice.rolled(), d.places, n));"
+   ]
+  ]
+ },
+ "the claim forgets in which order a tunnel took its numbers": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:716:9",
+    "postcondition not satisfied",
+    "forall|l: int| 0 <= l < i ==> #[trigger] d.places[j][l] < d.places[j][i],"
+   ]
+  ]
+ },
+ "the table forgets the numbers that were passed over": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:749:12",
+    "assertion failed",
+    "assert(was_taken(t.book@@, n as nat, t.rng.rolled()[n]));"
+   ]
+  ]
+ },
+ "the claim forgets that the caller set a preshared key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:771:9",
+    "postcondition not satisfied",
+    "k == j ==> chosen(x, ops.push((k, op)), j) == match op {"
+   ]
+  ]
+ },
+ "the claim takes the settings from the next tunnel's calls too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:770:9",
+    "postcondition not satisfied",
+    "k != j ==> chosen(x, ops.push((k, op)), j) == chosen(x, ops, j),"
+   ]
+  ]
+ },
+ "the claim forgets that the preshared key stays": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/published.rs:504:9",
+    "postcondition not satisfied",
+    "b.handshake.params.preshared_key == a.handshake.params.preshared_key, !b.turn@.holds(),"
+   ],
+   [
+    "ports/wg/published.rs:783:13",
+    "postcondition not satisfied",
+    "ensures t.settings() == (Settings { every: t.timers.persistent_keepalive, params: t.timers.params, shared: t.handshake.params.preshared_key }),"
+   ]
+  ]
+ },
+ "the claim forgets that a refused message changes nothing": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:233:12",
+    "assertion failed",
+    "assert(result is Err ==> *t == (Tunn { journal: t.journal, ..*old(t) }));"
+   ]
+  ]
+ },
+ "the claim forgets when the clock was read": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:234:9",
+    "postcondition not satisfied",
+    "fed(es, a, b) == ({"
+   ]
+  ]
+ },
+ "the claim forgets that a packet waits": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:251:9",
+    "postcondition not satisfied",
+    "!can_send(s) ==> sent_or_waits(s, from, es, r) == (es.len() > 0 && es[0] == (Event::Wait { from }) && asks(advance(s, es[0]), es.skip(1), r)),"
+   ]
+  ]
+ },
+ "the claim forgets that a reset is one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:305:9",
+    "postcondition not satisfied",
+    "answers(s, op, es, got) == match (op, got) {"
+   ]
+  ]
+ },
+ "the claim forgets that two tunnels share no index": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/published.rs:352:9",
+    "postcondition not satisfied",
+    "run_right(ops, gots, t) == ({"
+   ],
+   [
+    "ports/wg/published.rs:996:16",
+    "assertion failed",
+    "assert(all_apart(t.states[m as int])) by { reveal(run_right); }"
+   ]
+  ]
+ },
+ "the claim forgets that a call leaves the other tunnels alone": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/published.rs:363:9",
+    "postcondition not satisfied",
+    "({"
+   ],
+   [
+    "ports/wg/published.rs:843:20",
+    "assertion failed",
+    "assert(t.states[k][j] == t.states[k - 1][j]);"
+   ]
+  ]
+ },
+ "the claim forgets what went out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:398:46",
+    "postcondition not satisfied",
+    "j.input@@ == ins(seq![opened] + es), j.output@@ == outs(advance(initial(), opened), es),"
+   ]
+  ]
+ },
+ "the claim forgets who the tunnel is for": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:335:9",
+    "postcondition not satisfied",
+    "t.opened[j]->Open_id == (Identity {"
+   ]
+  ]
+ },
+ "the claim speaks of the last state only": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/published.rs:434:9",
+    "postcondition not satisfied",
+    "always_safe(l) == (forall|i: int| 0 <= i < trace_of::<T>(l).len() ==> holds(#[trigger] trace_of::<T>(l)[i])),"
+   ],
+   [
+    "ports/wg/published.rs:884:12",
+    "assertion failed",
+    "assert(holds(s));"
+   ],
+   [
+    "ports/wg/published.rs:899:12",
+    "assertion failed",
+    "assert(holds(trace_of::<T>(l)[i]));"
+   ]
+  ]
+ },
+ "the host promises that every message opens": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/host.rs:69:17",
+    "postcondition not satisfied",
+    "ensures p is Some, match p {"
+   ]
+  ]
+ },
+ "the host promises that the clock moves": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/host.rs:30:13",
+    "postcondition not satisfied",
+    "old(self).clock() < t, self.clock() == t, t < horizon(), self.looks() == old(self).looks() + 1, self.drawn() == old(self).drawn(),"
+   ]
+  ]
+ },
+ "the host promises an index that is free": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:146:41",
+    "precondition not satisfied",
+    "fn exhausted(used: &HashSet<u32>) { D::none_left(used); }"
+   ]
+  ]
+ },
+ "a tunnel asks its caller for more: a session before anything is taken": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/contracts.rs:228:5",
+    "precondition not satisfied",
+    "Tunn::handle_incoming_packet(t, m, host)"
+   ],
+   [
+    "ports/wg/run.rs:319:41",
+    "precondition not satisfied",
+    "Op::Incoming(m) => Got::Handled(t.handle_incoming_packet(m, host)),"
+   ]
+  ]
+ },
+ "a tunnel promises less: a refusal does not say why": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:809:73",
+    "postcondition not satisfied",
+    "self.ready(*host), self.ran(*old(self), *old(host), *host), took(old(self).s(), packet@, self.done(*old(self)), r),"
+   ]
+  ]
+ },
+ "the model sends without a limit": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/tunn.rs:757:13",
+    "postcondition not satisfied",
+    "can_send(old(self).s()) ==> (r matches Ok(d) && self.ok() && self.journal.did(old(self).journal, seq![Event::Send { from }])"
+   ],
+   [
+    "protocol/WireGuard/safety.rs:367:16",
+    "assertion failed",
+    "assert(fits(s.past, f));"
+   ]
+  ]
+ },
+ "the model does not keep that data confirms a session": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/WireGuard/safety.rs:335:13",
+    "postcondition not satisfied",
+    "ensures inv(advance(s, e)),"
+   ]
+  ]
+ },
+ "the model takes a counter twice": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ],
+   [
+    "protocol/WireGuard/safety.rs:342:16",
+    "assertion failed",
+    "assert(fits(s.past, f));"
+   ]
+  ]
+ },
+ "the model takes a timestamp again": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/handshake.rs:769:13",
+    "postcondition not satisfied",
+    "match judge_initiation(old(self).id(), old(self).latest(), packet@) {"
+   ],
+   [
+    "protocol/WireGuard/safety.rs:224:65",
+    "assertion failed",
+    "assert forall|k: int| 0 <= k < s.past.len() implies ((#[trigger] s.past[k]) matches Fact::Accepted { stamp: u } ==> u < stamp) by {"
+   ]
+  ]
+ },
+ "the model keeps old sessions": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/timers.rs:350:9",
+    "postcondition not satisfied",
+    "({"
+   ],
+   [
+    "protocol/WireGuard/safety.rs:177:73",
+    "assertion failed",
+    "assert forall|i: u32| #[trigger] t.sessions.contains_key(i) implies session_ok(t, t.sessions[i]) by {"
+   ]
+  ]
+ },
+ "the model gives one index to two things": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/WireGuard/safety.rs:214:13",
+    "postcondition not satisfied",
+    "ensures inv(advance(s, e)),"
+   ]
+  ]
+ },
+ "the model lets the clock go back": {
+  "errors": 2,
+  "at": [
+   [
+    "protocol/WireGuard/safety.rs:173:13",
+    "postcondition not satisfied",
+    "ensures inv(advance(s, e)),"
+   ],
+   [
+    "protocol/WireGuard/safety.rs:176:57",
+    "assertion failed",
+    "assert forall|k: int| 0 <= k < t.past.len() implies remembered(t, #[trigger] t.past[k]) by { assert(remembered(s, s.past[k])); }"
+   ],
+   [
+    "protocol/WireGuard/safety.rs:188:13",
+    "postcondition not satisfied",
+    "ensures inv(advance(s, e)),"
+   ],
+   [
+    "protocol/WireGuard/safety.rs:193:61",
+    "assertion failed",
+    "assert forall|k: int| 0 <= k < s.past.len() implies remembered(t, #[trigger] s.past[k]) by { assert(remembered(s, s.past[k])); }"
+   ]
+  ]
+ },
+ "the log is not shown to be a behavior": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/exec_bridge.rs:32:29",
+    "postcondition not satisfied",
+    "ensures always_safe(l), is_behavior::<T>(trace_of::<T>(l), ()),"
+   ],
+   [
+    "ports/wg/exec_bridge.rs:36:5",
+    "precondition not satisfied",
+    "theorem_wireguard_safe(trace_of::<T>(l));"
+   ]
+  ]
+ },
+ "the safety of the model is not used": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/exec_bridge.rs:32:13",
+    "postcondition not satisfied",
+    "ensures always_safe(l), is_behavior::<T>(trace_of::<T>(l), ()),"
+   ]
+  ]
+ },
+ "an index goes out with no number of the generator behind it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:150:28",
+    "assertion failed",
+    "assert(g.book@@ =~= b.insert(page.key(), more));"
+   ]
+  ]
+ },
+ "the table passes over a number that is free": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:135:9",
+    "decreases not satisfied at end of loop",
+    "loop"
+   ],
+   [
+    "ports/wg/index_table.rs:165:21",
+    "precondition not satisfied",
+    "proof { number_passed(self.id(), numbers, g.book@@, before, idx); }"
+   ]
+  ]
+ },
+ "the table has the number of an index at another place": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:153:28",
+    "assertion failed",
+    "assert(g.book@@[page.key()][b[page.key()].len() as int].0 == numbers.len());"
+   ]
+  ]
+ },
+ "the number behind an index is another one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:892:13",
+    "precondition not satisfied",
+    "one_drawn(t0.journal, self.journal, e, packet.sender_idx);"
+   ],
+   [
+    "ports/wg/tunn.rs:894:9",
+    "precondition not satisfied",
+    "self.journal.act_with(Ghost(e));"
+   ]
+  ]
+ },
+ "the driver does not ask the table's book for a tunnel's page": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:721:13",
+    "invariant not satisfied at end of loop body",
+    "forall|k: int| 0 <= k < j ==> g.book@@[k] == (#[trigger] v@[k]).journal.page@.value(),"
+   ]
+  ]
+ },
+ "the driver does not make the call that sets the keepalive": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:302:9",
+    "postcondition not satisfied",
+    "t.settings() == tuned(old(t).settings(), op),"
+   ]
+  ]
+ },
+ "the driver opens a tunnel with the page of the last one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:614:95",
+    "invariant not satisfied at end of loop body",
+    "opened_right(all, i as int, t, *old(host), *host), pages.id() == table.id().book, free_pages(pages@, i as int, n as int),"
+   ],
+   [
+    "ports/wg/run.rs:624:32",
+    "precondition not satisfied",
+    "let (tunn, Ghost(u)) = open_one(host, table, x, Tracked(page), Ghost(all), Ghost(*old(host)), Ghost(ops), Ghost(v0), Ghost(t));"
+   ]
+  ]
+ },
+ "the driver reads the table before it has the generator's last word": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:712:49",
+    "postcondition not satisfied",
+    "receipt.id() == table.id().observation, receipt@ == d@.dice.rolled(),"
+   ],
+   [
+    "ports/wg/run.rs:728:13",
+    "precondition not satisfied",
+    "proof { drawn(v@, table.id(), g.rng.rolled(), g.book@@, g.used@, d); }"
+   ]
+  ]
+ },
+ "free_index leaves the table's lock taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:199:17",
+    "postcondition not satisfied",
+    "ensures *turn == *old(turn),"
+   ]
+  ]
+ },
+ "the wall clock is read twice for one tunnel": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:152:13",
+    "postcondition not satisfied",
+    "host.dates() == old(host).dates().push(s.duration_at_start as nat), host.looks() == old(host).looks() + 1,"
+   ]
+  ]
+ },
+ "assert(false) at the end of IndexTable::next_id": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:176:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of index history: read_back": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:948:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of index history: history_fixed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:919:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "assert(false) at the end of IndexTable::from_rng": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:192:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of IndexTable::clone": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:278:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Index::value": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:292:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of PresharedKey::new": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/psk.rs:30:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of PresharedKey::as_bytes": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/psk.rs:38:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of TimerParams::default": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:134:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of call": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:365:20",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::next_queued_packet": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1266:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::time_since_last_handshake, both results": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:768:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::encapsulate_with_session, no session": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:797:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::encapsulate_with_session, refused": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:773:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::decapsulate_with_session, no session": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1104:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::decapsulate_with_session, refused": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1115:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::format_handshake_initiation, already pending": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1172:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::update_timers, keepalive": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:737:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::update_timers, sessions expired": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:622:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::update_timers, retries expired": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:640:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of parse_handshake_anon, refused": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:422:24",
+    "assertion failed",
+    ") { proof { assert(false); } return Err(error); }"
+   ]
+  ]
+ },
+ "a clock-only timer update moves a pending attempt's send time": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:1122:12",
+    "assertion failed",
+    "assert(c.ran(a, h0, h1));"
+   ]
+  ]
+ },
+ "the contract permits redating a current attempt without an initiation": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/published.rs:454:9",
+    "postcondition not satisfied",
+    "if b.done(a).len() > 0 && b.done(a).last() is Initiate {"
+   ],
+   [
+    "ports/wg/published.rs:464:9",
+    "postcondition not satisfied",
+    "a.s().pending.contains_key(i) && b.s().pending.contains_key(i) ==> attempt_sent(b, i) == attempt_sent(a, i),"
+   ],
+   [
+    "ports/wg/published.rs:478:13",
+    "postcondition not satisfied",
+    "ensures b.handshake.state == a.handshake.state,"
+   ],
+   [
+    "ports/wg/published.rs:512:9",
+    "postcondition not satisfied",
+    "b.handshake.state is InitSent ==> b.handshake.state == a.handshake.state || ("
+   ]
+  ]
+ },
+ "the previous attempt may lose its original send time": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/published.rs:454:9",
+    "postcondition not satisfied",
+    "if b.done(a).len() > 0 && b.done(a).last() is Initiate {"
+   ],
+   [
+    "ports/wg/published.rs:464:9",
+    "postcondition not satisfied",
+    "a.s().pending.contains_key(i) && b.s().pending.contains_key(i) ==> attempt_sent(b, i) == attempt_sent(a, i),"
+   ],
+   [
+    "ports/wg/published.rs:515:9",
+    "postcondition not satisfied",
+    "b.handshake.previous is InitSent ==> b.handshake.previous == a.handshake.previous || b.handshake.previous == a.handshake.state,"
+   ]
+  ]
+ },
+ "ignore the horizon of an initiation's stamp reading": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/published.rs:234:9",
+    "postcondition not satisfied",
+    "fed(es, a, b) == ({"
+   ],
+   [
+    "ports/wg/published.rs:841:13",
+    "precondition not satisfied",
+    "offered_step(t.states[k - 1][j], t.did[k - 1]);"
+   ]
+  ]
+ },
+ "an extra nested receive history": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/journal.rs:160",
+    "not in surface/ghost-sites.txt: 2 ports/wg/journal.rs: GHist::<Seq<Input>>::new",
+    "let tracked extra = GHist::<Seq<Input>>::new(seq![]);"
+   ]
+  ]
+ },
+ "an extra sent history": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/journal.rs:161",
+    "not in surface/ghost-sites.txt: 2 ports/wg/journal.rs: GHist::<Msg>::new",
+    "let tracked extra = GHist::<Msg>::new(seq![]);"
+   ]
+  ]
+ },
+ "an extra copy of the table book": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:188",
+    "not in surface/token-sites.txt: 2 ports/wg/index_table.rs: GhostMapAuth::<int,Seq<(nat,u32)>>::new",
+    "let tracked (extra, pages_copy) = GhostMapAuth::<int,"
+   ]
+  ]
+ },
+ "assert(false) at the end of theorem_exec_wg": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/exec_bridge.rs:74:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of device": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:906:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of behind": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:731:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of turn": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:695:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of open_all": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:635:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of open_one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:578:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of make_all": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:847:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of part_all": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:292:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of opened_more": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:535:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "assert(false) at the end of chosen_more": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:776:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "assert(false) at the end of call, a message": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:321:28",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::new_with_rng": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:557:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::reset": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:594:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::set_static_private": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:623:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::set_preshared_key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:668:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::handle_outgoing_packet": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:712:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::dangerously_handle_outgoing_packet, sent": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:730:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::dangerously_handle_outgoing_packet, waiting": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:747:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::encapsulate_with_session": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:795:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::handle_incoming_packet, taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:825:31",
+    "assertion failed",
+    "Ok(r) => { assert(false); r }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::handle_incoming_packet, refused": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:830:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::handle_handshake_init": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:906:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::handle_handshake_response": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:960:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::handle_cookie_reply": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:980:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::handle_data": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1060:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::decapsulate_with_session": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1139:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::format_handshake_initiation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1222:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::next_queued_packet, none": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1262:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::update_timers, nothing due": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:746:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::update_timers, a handshake": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:727:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::update_timers, giving up": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:598:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::time_since_last_handshake": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:764:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::has_active_session": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:788:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::dangerously_set_timer_params": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:832:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::set_persistent_keepalive": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:861:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::timer_tick": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:412:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::timer_tick_session_established": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:451:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::clear_all": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:471:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Timers::new": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:257:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Timers::dangerously_set_params": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:274:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Timers::clear": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:304:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Timers::set": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:227:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::is_expired": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:566:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::preshared_key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:676:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::persistent_keepalive": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:801:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::timer_params": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:815:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::sample_timer": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:423:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::drop_sessions": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:642:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Tunn::stats": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1327:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of pad_to_x16": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1360:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of parse_handshake_anon": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:424:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Handshake::receive_handshake_initialization": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:861:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Handshake::receive_handshake_response": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:969:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Handshake::receive_cookie_reply": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1026:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Handshake::format_handshake_initiation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1182:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Handshake::format_handshake_response": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1286:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Session::format_packet_data": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:519:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Session::receive_packet_data": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:562:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of ReceivingKeyCounterValidator::mark_did_receive": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:324:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of IndexTable::new_index": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:160:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of IndexTable::in_use": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:220:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of Journal::act_with": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/journal.rs:194:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of one_drawn": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/journal.rs:233:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "assert(false) at the end of number_passed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:233:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "assert(false) at the end of number_taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:261:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "assert(false) at the end of drawn": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/run.rs:761:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Review round 1, w01: a packet with counter 0 starts the replay window anew": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:565:9",
+    "precondition not satisfied",
+    "self.receiving_counter_mark(counter, Ghost(x))?;"
+   ]
+  ]
+ },
+ "Review round 1, w02: after a jump ahead the window resumes at the counter just taken, not after it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:245:13",
+    "postcondition not satisfied",
+    "r is Ok ==> self.receive_cnt == old(self).receive_cnt && self.marked(got.insert(counter as nat))"
+   ]
+  ]
+ },
+ "Review round 1, w03: a counter too far back is told as a duplicate (contracts of both helpers changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ]
+  ]
+ },
+ "Review round 1, w04: the receiver's limit is off by one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:548:9",
+    "precondition not satisfied",
+    "self.receiving_counter_quick_check(counter, Ghost(x))?;"
+   ],
+   [
+    "ports/wg/session.rs:561:9",
+    "precondition not satisfied",
+    "self.receiving_counter_mark(counter, Ghost(x))?;"
+   ]
+  ]
+ },
+ "Review round 1, w05: the receiver's limit counts the packets taken, not the counter": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ],
+   [
+    "ports/wg/session.rs:548:9",
+    "precondition not satisfied",
+    "self.receiving_counter_quick_check(counter, Ghost(x))?;"
+   ],
+   [
+    "ports/wg/session.rs:561:9",
+    "precondition not satisfied",
+    "self.receiving_counter_mark(counter, Ghost(x))?;"
+   ]
+  ]
+ },
+ "Review round 1, w06: the session goes into the ring with counter 0 although the confirming keepalive used it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:956:13",
+    "precondition not satisfied",
+    "self.created(t0, x, self.s().sessions[p@.receiver], slot as int, gone);"
+   ]
+  ]
+ },
+ "Review round 1, w07: a keepalive does not use up a counter": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:497:13",
+    "postcondition not satisfied",
+    "old(self).sending_key_counter < message_limit() ==> (r matches Ok(d) && d@ == (Data {"
+   ]
+  ]
+ },
+ "Review round 1, w08: the sender's limit is off by one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:496:13",
+    "postcondition not satisfied",
+    "old(self).sending_key_counter >= message_limit() ==> r == Err::<WgData, Packet>(packet) && *self == *old(self),"
+   ]
+  ]
+ },
+ "Review round 1, w09: at the limit the packet comes back empty (contracts of both functions changed along)": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/contracts.rs:251:9",
+    "postcondition not satisfied",
+    "!can_send(old(t).s()) ==> r == Err::<WgData, Packet>(p) && *t == *old(t), t.handshake == old(t).handshake, none_made(*old(t), *t),"
+   ],
+   [
+    "ports/wg/run.rs:301:61",
+    "postcondition not satisfied",
+    "t.ready(*host), t.went(*old(t), *old(host), *host), answers(old(t).s(), op, t.done(*old(t)), got),"
+   ],
+   [
+    "ports/wg/tunn.rs:736:17",
+    "precondition not satisfied",
+    "self.queue_packet(packet, Ghost(from));"
+   ]
+  ]
+ },
+ "Review round 1, w10: a reset forgets the greatest timestamp (contract changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:592:20",
+    "assertion failed",
+    "assert(self.s() =~= self.state());"
+   ]
+  ]
+ },
+ "Review round 1, w11: the greatest timestamp is kept only when its second is a new one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:769:13",
+    "postcondition not satisfied",
+    "match judge_initiation(old(self).id(), old(self).latest(), packet@) {"
+   ]
+  ]
+ },
+ "Review round 1, w12: timestamps sent are cut to whole seconds": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:176:20",
+    "assertion failed",
+    "assert(octets@ =~= tai64n(stamp as nat));"
+   ]
+  ]
+ },
+ "Review round 1, w13: a new private key sets the stamper's start to 1970 (contract changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:620:20",
+    "assertion failed",
+    "assert(self.s() =~= self.state());"
+   ]
+  ]
+ },
+ "Review round 1, w14: the time of day is never read: the stamper starts at 1970": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:152:13",
+    "postcondition not satisfied",
+    "host.dates() == old(host).dates().push(s.duration_at_start as nat), host.looks() == old(host).looks() + 1,"
+   ]
+  ]
+ },
+ "Review round 1, w15: the stamper takes the steady clock for the time of day": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:152:13",
+    "postcondition not satisfied",
+    "host.dates() == old(host).dates().push(s.duration_at_start as nat), host.looks() == old(host).looks() + 1,"
+   ],
+   [
+    "ports/wg/handshake.rs:152:81",
+    "postcondition not satisfied",
+    "host.dates() == old(host).dates().push(s.duration_at_start as nat), host.looks() == old(host).looks() + 1,"
+   ]
+  ]
+ },
+ "Review round 1, w16: the label is 2^62 + 37 + t (TAI-UTC of today) and not 2^62 + 10 + t": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:176:20",
+    "assertion failed",
+    "assert(octets@ =~= tai64n(stamp as nat));"
+   ]
+  ]
+ },
+ "Review round 1, w17: the responder takes the new session into use when it answers": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:902:20",
+    "assertion failed",
+    "assert(self.s().established == self.state().established && self.s().current == self.state().current && self.s().waiting == self.state().waiting);"
+   ]
+  ]
+ },
+ "Review round 1, w18: with no session in use, the last one made is used": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:792:13",
+    "precondition not satisfied",
+    "self.journal.act(Ghost(e));"
+   ],
+   [
+    "ports/wg/tunn.rs:796:17",
+    "precondition not satisfied",
+    "ring::change(t0.sessions@, t0.timers.session_timers@, t0.handshake.index_table.id(), s0.sessions, slot, x, y);"
+   ]
+  ]
+ },
+ "Review round 1, w19: the responder hands a first packet straight to the socket, through a new host function with a default body": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/host.rs:46",
+    "a function of the host with a body",
+    "fn send_now(&mut self, receiver: u32, counter: u64, packet: Vec<u8>)"
+   ]
+  ]
+ },
+ "Review round 1, w20: only the low 24 bits of our index go into the response": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1196:83",
+    "postcondition not satisfied",
+    "old(host).looks() == host.looks(), old(host).dates() == host.dates(), drew(*old(page), *page, r.0.sender_idx),"
+   ],
+   [
+    "ports/wg/handshake.rs:1201:96",
+    "postcondition not satisfied",
+    "r.1.receiving_index.wf(), r.1.receiving_index.table.id() == self.index_table.id(), r.1.receiving_index.value == r.0.sender_idx,"
+   ]
+  ]
+ },
+ "Review round 1, w21: an index is the number of indices in use, not a random one (contracts changed along)": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/wg/contracts.rs:568:13",
+    "precondition not satisfied",
+    "let b = IndexTable::new_index(&other, Tracked(turn), Tracked(&mut page));"
+   ],
+   [
+    "ports/wg/contracts.rs:573:12",
+    "assertion failed",
+    "assert(page.value().drop_last() == first);"
+   ],
+   [
+    "ports/wg/contracts.rs:588:9",
+    "postcondition not satisfied",
+    "page.id() == old(page).id(), page.key() == old(page).key(), page.value() == old(page).value().push(page.value().last()), page.value().last().1 == y.value,"
+   ],
+   [
+    "ports/wg/contracts.rs:592:12",
+    "assertion failed",
+    "assert(page.value() =~= page.value().drop_last().push(page.value().last()));"
+   ],
+   [
+    "ports/wg/index_table.rs:137:13",
+    "precondition not satisfied",
+    "lock.unlock(g, Tracked(turn));"
+   ],
+   [
+    "ports/wg/tunn.rs:1211:13",
+    "precondition not satisfied",
+    "one_drawn(t1.journal, self.journal, e, packet.sender_idx);"
+   ],
+   [
+    "ports/wg/tunn.rs:1219:13",
+    "precondition not satisfied",
+    "initiated_after(t0, t1, *self, h0, h1, *host, e, packet);"
+   ],
+   [
+    "ports/wg/tunn.rs:851:17",
+    "postcondition not satisfied",
+    "ensures self.handled(*old(self), *old(host), *host, Wire::Initiation(p@), r),"
+   ],
+   [
+    "ports/wg/tunn.rs:892:13",
+    "precondition not satisfied",
+    "one_drawn(t0.journal, self.journal, e, packet.sender_idx);"
+   ]
+  ]
+ },
+ "Review round 1, w22: the index of a response is given back to the table at once, while the session uses it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:216:9",
+    "precondition not satisfied",
+    "lock.unlock(g, Tracked(turn));"
+   ]
+  ]
+ },
+ "Review round 1, w23: an index is looked up under one lock and entered under another": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:158:17",
+    "precondition not satisfied",
+    "lock.unlock(g, Tracked(turn));"
+   ],
+   [
+    "ports/wg/index_table.rs:161:37",
+    "precondition not satisfied",
+    "let tracked token = g.tokens.borrow_mut().insert(idx);"
+   ]
+  ]
+ },
+ "Review round 1, w24: each packet received makes its session young again": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1075:17",
+    "postcondition not satisfied",
+    "ensures match judge_data(old(self).s(), packet@) {"
+   ],
+   [
+    "ports/wg/tunn.rs:1138:13",
+    "precondition not satisfied",
+    "self.noted(t0, e, 0, decapsulated_packet@.len() as usize);"
+   ]
+  ]
+ },
+ "Review round 1, w25: a keepalive is taken and told as nothing": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1045:17",
+    "postcondition not satisfied",
+    "ensures self.handled(*old(self), *host, *host, Wire::Data(packet@), r),"
+   ]
+  ]
+ },
+ "Review round 1, w26: a new private key also empties the queue": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:621:20",
+    "assertion failed",
+    "assert(self.s() =~= self.state());"
+   ]
+  ]
+ },
+ "Review round 1, w27: decapsulate_with_session, called by itself, tells every refusal as a forgery (contract changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:281:9",
+    "postcondition not satisfied",
+    "t.ready(*host), as_chosen(*old(t), *t), t.handshake.index_table.id() == old(t).handshake.index_table.id(),"
+   ],
+   [
+    "ports/wg/contracts.rs:283:9",
+    "postcondition not satisfied",
+    "judge_data(old(t).s(), m@) matches Err(y) ==> r is Err && why(r->Err_0) == Some(y) && *t == *old(t),"
+   ]
+  ]
+ },
+ "Review round 1, w28: an initiation whose static key does not open is told as one of a wrong key (contract changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:528:9",
+    "postcondition not satisfied",
+    "({"
+   ]
+  ]
+ },
+ "Review round 1, w29: has_active_session goes by the time of the last timer run and not by the clock (contract changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:380:9",
+    "postcondition not satisfied",
+    "r == (t.s().current is Some && elapsed(host.clock(), t.s().zero, t.s().clock) - t.s().sessions[t.s().current->0].since < t.timers.rekey_after_time),"
+   ]
+  ]
+ },
+ "Review round 1, w30: preshared_key() always says that there is none (contract changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:397:9",
+    "postcondition not satisfied",
+    "r.2 is Some == (t.handshake.params.preshared_key is Some), r.2 is Some ==> *(r.2->0) == t.handshake.params.preshared_key->0,"
+   ],
+   [
+    "ports/wg/contracts.rs:398:54",
+    "postcondition not satisfied",
+    "r.2 is Some ==> (r.2->0).0@ == t.s().id.psk, r.2 is None ==> t.s().id.psk == zeros(32),"
+   ]
+  ]
+ },
+ "Review round 1, w31: set_persistent_keepalive does not change an interval that is set (contract changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/contracts.rs:430:87",
+    "postcondition not satisfied",
+    "t.ready(*host), t.journal == old(t).journal, t.handshake == old(t).handshake, t.timers.persistent_keepalive == nanoseconds(every),"
+   ],
+   [
+    "ports/wg/run.rs:302:9",
+    "postcondition not satisfied",
+    "t.settings() == tuned(old(t).settings(), op),"
+   ]
+  ]
+ },
+ "Review round 1, w32: a retry forgets the attempt just before it and keeps the oldest (contract changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1210:20",
+    "assertion failed",
+    "assert(can(s1, e));"
+   ],
+   [
+    "ports/wg/tunn.rs:1219:13",
+    "precondition not satisfied",
+    "initiated_after(t0, t1, *self, h0, h1, *host, e, packet);"
+   ]
+  ]
+ },
+ "Review round 1, w33: new_index asks in_use while it holds the table's lock": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:146:16",
+    "precondition not satisfied",
+    "if self.in_use(idx, Tracked(None), Tracked(turn)) {"
+   ]
+  ]
+ },
+ "Review round 1, w34: in_use returns early on a free index without giving the lock back": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:213:37",
+    "postcondition not satisfied",
+    "ensures held is Some ==> r, *turn == *old(turn),"
+   ]
+  ]
+ },
+ "Review round 1, w35: a replayed initiation is told as InvalidTai64nTimestamp (the error's view changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/definitions.rs:434:9",
+    "postcondition not satisfied",
+    "why(e) == ({"
+   ],
+   [
+    "ports/wg/published.rs:193:9",
+    "postcondition not satisfied",
+    "forall|e: WireGuardError| why(e) is None <==> e is DestinationBufferTooSmall || e is IncorrectPacketLength || e is WrongPacketType"
+   ],
+   [
+    "ports/wg/published.rs:195:9",
+    "postcondition not satisfied",
+    "forall|e: WireGuardError, f: WireGuardError| why(e) is Some && why(e) == why(f) ==> e == f,"
+   ]
+  ]
+ },
+ "Review round 1, w36: a repeated counter is told as LockFailed (the error's view changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/definitions.rs:434:9",
+    "postcondition not satisfied",
+    "why(e) == ({"
+   ],
+   [
+    "ports/wg/published.rs:193:9",
+    "postcondition not satisfied",
+    "forall|e: WireGuardError| why(e) is None <==> e is DestinationBufferTooSmall || e is IncorrectPacketLength || e is WrongPacketType"
+   ],
+   [
+    "ports/wg/published.rs:195:9",
+    "postcondition not satisfied",
+    "forall|e: WireGuardError, f: WireGuardError| why(e) is Some && why(e) == why(f) ==> e == f,"
+   ]
+  ]
+ },
+ "Review round 1, w37: a response has a field for its type octet, set to 1, and the view leaves the field out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:68:9",
+    "postcondition not satisfied",
+    "forall|a: WgHandshakeResp, b: WgHandshakeResp| #![trigger a@, b@] a.sender_idx == b.sender_idx && a.receiver_idx == b.receiver_idx"
+   ]
+  ]
+ },
+ "Review round 1, w38: data that does not open is told as IncorrectPacketLength (given and the contracts on the way changed along)": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/contracts.rs:283:9",
+    "postcondition not satisfied",
+    "judge_data(old(t).s(), m@) matches Err(y) ==> r is Err && why(r->Err_0) == Some(y) && *t == *old(t),"
+   ],
+   [
+    "ports/wg/definitions.rs:421:9",
+    "postcondition not satisfied",
+    "given(r) == ({"
+   ],
+   [
+    "ports/wg/published.rs:204:9",
+    "postcondition not satisfied",
+    "why(e) is None ==> given(TunnResult::Err(e)) == Seq::<Msg>::empty(),"
+   ]
+  ]
+ },
+ "Review round 1, w39: answering the peer's initiation drops our own attempt under way and keeps the older one (contract changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:891:13",
+    "precondition not satisfied",
+    "may_respond(s0, m, packet.sender_idx, host.drawn().last(), lost, gone);"
+   ]
+  ]
+ },
+ "Added after review round 1: a source of random numbers with a function that has a body": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/host.rs:100",
+    "a function of the host with a body",
+    "fn stir(&mut self, with: &[u8])"
+   ]
+  ]
+ },
+ "Added after review round 1: the host is also something else, whose functions have bodies": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/host.rs:17",
+    "a function of the host with a body",
+    "pub trait Aside: Sized { fn aside(&mut self, octets: Vec<u8>) { } }"
+   ],
+   [
+    "ports/wg/host.rs:17",
+    "a trait that is not one of the host's, or not as it was",
+    "pub trait Aside: Sized { fn aside(&mut self, octets: Vec<u8>) { } }"
+   ],
+   [
+    "ports/wg/host.rs:19",
+    "a trait that is not one of the host's, or not as it was",
+    "pub trait Host: Sized + Aside {"
+   ]
+  ]
+ },
+ "Added after review round 1: the lock asks nothing of who takes it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/lock.rs:46",
+    "the lock is not what surface/lock.txt says: `ensures turn.holds(), r.1.pred() == self.pred(), self.pred().inv(r.0),`",
+    "ensures turn.holds(), r.1.pred() == self.pred(), self.pred().inv(r.0),"
+   ]
+  ]
+ },
+ "Added after review round 1: new_index asks in_use while it holds the lock, on a second word that it does not": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:144",
+    "not in surface/token-sites.txt: 1 ports/wg/index_table.rs: Turn::begin",
+    "let tracked mut other = Turn::begin();"
+   ]
+  ]
+ },
+ "Added after review round 1: two indices are made of one number (new_index draws once for both ends of a pair)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:153:28",
+    "assertion failed",
+    "assert(g.book@@[page.key()][b[page.key()].len() as int].0 == numbers.len());"
+   ]
+  ]
+ },
+ "Added after review round 1: in_use says of every index that it is free (contract changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/contracts.rs:572:12",
+    "assertion failed",
+    "assert(there);"
+   ],
+   [
+    "ports/wg/contracts.rs:599:13",
+    "postcondition not satisfied",
+    "ensures r, *turn == *old(turn),"
+   ]
+  ]
+ },
+ "Added after review round 1: the tuning that the caller sets is not kept (contracts changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/contracts.rs:420:87",
+    "postcondition not satisfied",
+    "t.ready(*host), t.journal == old(t).journal, t.handshake == old(t).handshake, t.timers.params == params,"
+   ],
+   [
+    "ports/wg/run.rs:302:9",
+    "postcondition not satisfied",
+    "t.settings() == tuned(old(t).settings(), op),"
+   ]
+  ]
+ },
+ "Added after review round 1: a key set by the caller also turns the keepalive off (contract changed along)": {
+  "errors": 6,
+  "at": [
+   [
+    "ports/wg/definitions.rs:556:9",
+    "postcondition not satisfied",
+    "t.ran(old, h0, h1) == (t.went(old, h0, h1) && t.settings() == old.settings()),"
+   ],
+   [
+    "ports/wg/published.rs:435:9",
+    "postcondition not satisfied",
+    "b.ran(a, h0, h1) == (b.went(a, h0, h1) && b.settings() == a.settings()),"
+   ],
+   [
+    "ports/wg/published.rs:503:9",
+    "postcondition not satisfied",
+    "b.timers.persistent_keepalive == a.timers.persistent_keepalive, b.timers.params == a.timers.params,"
+   ],
+   [
+    "ports/wg/run.rs:302:9",
+    "postcondition not satisfied",
+    "t.settings() == tuned(old(t).settings(), op),"
+   ],
+   [
+    "ports/wg/timers.rs:726:21",
+    "precondition not satisfied",
+    "proof { timers_end(t0, t2, *self, h0, h2, *host, e, self.done(t2), r); }"
+   ],
+   [
+    "ports/wg/timers.rs:736:21",
+    "precondition not satisfied",
+    "proof { timers_end(t0, t2, *self, h0, h2, *host, e, self.done(t2), r); }"
+   ],
+   [
+    "ports/wg/tunn.rs:622:13",
+    "precondition not satisfied",
+    "self.noted(*old(self), e, 0, 0);"
+   ]
+  ]
+ },
+ "Added after review round 1: the tuning that a tunnel begins with lets a session be used for 200 seconds (contract changed along)": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/wg/contracts.rs:200:68",
+    "postcondition not satisfied",
+    "t.timers.persistent_keepalive == nanoseconds(x.keepalive), t.timers.params == usual_params(), t.handshake.params.preshared_key == x.psk,"
+   ],
+   [
+    "ports/wg/contracts.rs:455:13",
+    "postcondition not satisfied",
+    "ensures p == usual_params(),"
+   ],
+   [
+    "ports/wg/definitions.rs:758:9",
+    "postcondition not satisfied",
+    "TimerParams::usual() == ({"
+   ],
+   [
+    "ports/wg/published.rs:760:9",
+    "postcondition not satisfied",
+    "chosen(x, seq![], j) == (Settings {"
+   ]
+  ]
+ },
+ "Added after review round 1: a public function whose contract is said nowhere else": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/tunn.rs:561",
+    "`Tunn::traffic` is public, and neither contracts.rs nor published.rs says what it is",
+    "pub fn traffic(&self) -> (r: usize)"
+   ],
+   [
+    "ports/wg/tunn.rs:561",
+    "not as surface/api.txt has it: pub fn traffic(&self) -> (r: usize)",
+    "pub fn traffic(&self) -> (r: usize)"
+   ]
+  ]
+ },
+ "Added after review round 1: each packet sent is also printed, through a function of vstd": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:884",
+    "a part of the libraries that gates.py does not list: vstd::pervasive::print_u64",
+    "vstd::pervasive::print_u64(self.tx_bytes as u64);"
+   ]
+  ]
+ },
+ "Review round 2, x01: the responder leaves a first packet, with nonce 0, in a new public field of the tunnel for the caller to send along with the response": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:84:9",
+    "postcondition not satisfied",
+    "forall|a: Tunn<R>, b: Tunn<R>| #![trigger a.journal, b.journal] a.handshake == b.handshake && a.sessions == b.sessions && a.current == b.current"
+   ]
+  ]
+ },
+ "Review round 2, x02: a packet refused for its counter is opened all the same and left in a new public field `late`": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/published.rs:84:9",
+    "postcondition not satisfied",
+    "forall|a: Tunn<R>, b: Tunn<R>| #![trigger a.journal, b.journal] a.handshake == b.handshake && a.sessions == b.sessions && a.current == b.current"
+   ],
+   [
+    "ports/wg/tunn.rs:814:13",
+    "postcondition not satisfied",
+    "r is Err ==> *self == (Tunn { journal: self.journal, ..*old(self) }),"
+   ]
+  ]
+ },
+ "Review round 2, x03: a packet that the caller sends raw turns the persistent keepalive off (contract of the public function changed along; the port's own calls use the function under it)": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/contracts.rs:245:25",
+    "postcondition not satisfied",
+    "t.ready(*host), as_chosen(*old(t), *t), t.handshake.index_table.id() == old(t).handshake.index_table.id(),"
+   ],
+   [
+    "ports/wg/contracts.rs:245:9",
+    "postcondition not satisfied",
+    "t.ready(*host), as_chosen(*old(t), *t), t.handshake.index_table.id() == old(t).handshake.index_table.id(),"
+   ],
+   [
+    "ports/wg/run.rs:301:25",
+    "postcondition not satisfied",
+    "t.ready(*host), t.went(*old(t), *old(host), *host), answers(old(t).s(), op, t.done(*old(t)), got),"
+   ],
+   [
+    "ports/wg/run.rs:301:9",
+    "postcondition not satisfied",
+    "t.ready(*host), t.went(*old(t), *old(host), *host), answers(old(t).s(), op, t.done(*old(t)), got),"
+   ],
+   [
+    "ports/wg/tunn.rs:816:21",
+    "precondition not satisfied",
+    "proof { self.ticked_ok(t1); }"
+   ]
+  ]
+ },
+ "Review round 2, x04: data that the caller opens itself puts the timers' tuning back to the usual one and turns the keepalive off (contract of the public function changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/contracts.rs:281:25",
+    "postcondition not satisfied",
+    "t.ready(*host), as_chosen(*old(t), *t), t.handshake.index_table.id() == old(t).handshake.index_table.id(),"
+   ],
+   [
+    "ports/wg/contracts.rs:281:9",
+    "postcondition not satisfied",
+    "t.ready(*host), as_chosen(*old(t), *t), t.handshake.index_table.id() == old(t).handshake.index_table.id(),"
+   ],
+   [
+    "ports/wg/tunn.rs:1156:17",
+    "precondition not satisfied",
+    "proof { self.ticked_ok(t1); }"
+   ]
+  ]
+ },
+ "Review round 2, x05: a refused message counts as a sign of life from the peer: it stops the wait for a new handshake and puts the keepalive off (contract changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/contracts.rs:233:12",
+    "assertion failed",
+    "assert(result is Err ==> *t == (Tunn { journal: t.journal, ..*old(t) }));"
+   ],
+   [
+    "ports/wg/run.rs:303:9",
+    "postcondition not satisfied",
+    "got matches Got::Handled(TunnResult::Err(_)) ==> *t == (Tunn { journal: t.journal, ..*old(t) }),"
+   ]
+  ]
+ },
+ "Review round 2, x06: pad_to_x16, called by itself, pads past the MTU (contract changed along; handle_outgoing_packet has a function of its own)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:480:9",
+    "postcondition not satisfied",
+    "r@.len() == if p@.len() % 16 == 0 || p@.len() >= mtu { p@.len() } else if up_to_16(p@.len()) <= mtu { up_to_16(p@.len()) } else { mtu as nat },"
+   ]
+  ]
+ },
+ "Review round 2, x07: no preshared key is kept as a key of 32 zeros, and preshared_key() gives that key (contracts changed along)": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/wg/contracts.rs:200:103",
+    "postcondition not satisfied",
+    "t.timers.persistent_keepalive == nanoseconds(x.keepalive), t.timers.params == usual_params(), t.handshake.params.preshared_key == x.psk,"
+   ],
+   [
+    "ports/wg/contracts.rs:333:9",
+    "postcondition not satisfied",
+    "t.handshake.params.preshared_key == psk, t.timers.persistent_keepalive == old(t).timers.persistent_keepalive, t.timers.params == old(t).timers.params,"
+   ],
+   [
+    "ports/wg/run.rs:302:9",
+    "postcondition not satisfied",
+    "t.settings() == tuned(old(t).settings(), op),"
+   ],
+   [
+    "ports/wg/run.rs:561:102",
+    "postcondition not satisfied",
+    "r.1@.hosts == t.hosts, old(host).clock() <= host.clock(), host.drawn() == old(host).drawn(), r.0.settings() == chosen(x, seq![], v.len() as int),"
+   ]
+  ]
+ },
+ "Review round 2, x08: dangerously_handle_outgoing_packet, called by itself, drops the packet when there is no session (contract changed along; the port's own calls use another function)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/tunn.rs:749",
+    "`Tunn::dangerously_handle_outgoing_packet` is public, and neither contracts.rs nor published.rs says what it is",
+    "pub fn dangerously_handle_outgoing_packet<H: Host>(&mut self, packet: Packet, Ghost(from): Ghost<From>, host: &mut H) -> (r: Option<WgKind>)"
+   ],
+   [
+    "ports/wg/tunn.rs:749",
+    "not as surface/api.txt has it: pub fn dangerously_handle_outgoing_packet<H: Host>(&mut self, packet: Packet, Ghost(from): Ghost<From>, host: &mut H) -> (r: Option<WgKind>)",
+    "pub fn dangerously_handle_outgoing_packet<H: Host>(&mut self, packet: Packet, Ghost(from): Ghost<From>, host: &mut H) -> (r: Option<WgKind>)"
+   ]
+  ]
+ },
+ "Review round 2, x09: an index is the least of 65536 numbers of the generator, so that the host's table by index stays short": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:156:13",
+    "precondition not satisfied",
+    "lock.unlock(g, Tracked(turn));"
+   ],
+   [
+    "ports/wg/index_table.rs:166:17",
+    "invariant not satisfied before loop",
+    "self.id().searching(g), g.used@.len() < 0x1_0000_0000, lock.pred() == self.id(), turn.holds(), !old(turn).holds(),"
+   ]
+  ]
+ },
+ "Review round 2, x10: is_keepalive() says no of every keepalive: it forgets the tag of 16 octets (contract changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:508:13",
+    "postcondition not satisfied",
+    "ensures r == (m.encrypted_encapsulated_packet_and_tag@.len() == 16),"
+   ]
+  ]
+ },
+ "Review round 2, x11: WgHandshakeResp::LEN is 148, the length of an initiation": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/contracts.rs:516:9",
+    "postcondition not satisfied",
+    "r.2 == 148 && r.3 == 92,"
+   ],
+   [
+    "ports/wg/tunn.rs:903:13",
+    "precondition not satisfied",
+    "self.noted(t0, e, 92, 148);"
+   ],
+   [
+    "ports/wg/tunn.rs:957:13",
+    "precondition not satisfied",
+    "self.noted(t0, e, n, 92);"
+   ]
+  ]
+ },
+ "Review round 2, x12: `Default` is implemented for TimerParams with 50 seconds before an initiation is sent again, beside the function of the same name": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:144",
+    "not as surface/api.txt has it: impl Default for TimerParams",
+    "impl Default for TimerParams {"
+   ]
+  ]
+ },
+ "Review round 2, x32: the last initiation is kept in a new public field of the handshake, for the caller to send again": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:87:9",
+    "postcondition not satisfied",
+    "forall|a: Handshake<R>, b: Handshake<R>| #![trigger a.params, b.params] a.params == b.params && a.index_table == b.index_table && a.previous == b.previous"
+   ]
+  ]
+ },
+ "Review round 2, x33: a handshake that is asked for too early waits in the call until the last initiation is as old as the retry time": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1154:32",
+    "postcondition not satisfied",
+    "self.ready(*host), self.ran(*old(self), *old(host), *host),"
+   ]
+  ]
+ },
+ "Review round 2, x13: the counter of an empty packet is not recorded": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ]
+  ]
+ },
+ "Review round 2, x14: a session that is taken into use starts with an empty window": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1134:13",
+    "precondition not satisfied",
+    "ring::change(t0.sessions@, t0.timers.session_timers@, t0.handshake.index_table.id(), s0.sessions, slot as int, y, taken(x, m.counter as nat));"
+   ]
+  ]
+ },
+ "Review round 2, x15: the receiver's limit is compared with the end of the window and not with the counter": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ],
+   [
+    "ports/wg/session.rs:548:9",
+    "precondition not satisfied",
+    "self.receiving_counter_quick_check(counter, Ghost(x))?;"
+   ],
+   [
+    "ports/wg/session.rs:561:9",
+    "precondition not satisfied",
+    "self.receiving_counter_mark(counter, Ghost(x))?;"
+   ]
+  ]
+ },
+ "Review round 2, x16: a counter at the limit is told as one that is too old": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ]
+  ]
+ },
+ "Review round 2, x17: a new preshared key starts the counters of the sessions again, though they keep their keys": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:656:13",
+    "postcondition not satisfied",
+    "self.ready(*host), self.went(*old(self), *host, *host), self.settings() == (Settings { shared: preshared_key, ..old(self).settings() }),"
+   ]
+  ]
+ },
+ "Review round 2, x18: when the session in use has reached the limit, the one before it is used": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:760:13",
+    "postcondition not satisfied",
+    "!can_send(old(self).s()) ==> r == Err::<WgData, Packet>(packet) && *self == *old(self),"
+   ]
+  ]
+ },
+ "Review round 2, x19: a session that has reached the sender's limit is dropped at once": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:760:13",
+    "postcondition not satisfied",
+    "!can_send(old(self).s()) ==> r == Err::<WgData, Packet>(packet) && *self == *old(self),"
+   ]
+  ]
+ },
+ "Review round 2, x20: the greatest timestamp is kept rounded down to 2^24 ns, as the Linux kernel rounds those that it sends": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:769:13",
+    "postcondition not satisfied",
+    "match judge_initiation(old(self).id(), old(self).latest(), packet@) {"
+   ]
+  ]
+ },
+ "Review round 2, x21: giving up forgets the greatest timestamp (contract changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:619:21",
+    "precondition not satisfied",
+    "self.restarted(t1, u, h1, *host);"
+   ],
+   [
+    "ports/wg/timers.rs:637:25",
+    "precondition not satisfied",
+    "self.restarted(t1, u, h1, *host);"
+   ]
+  ]
+ },
+ "Review round 2, x22: the wall clock is read anew for each initiation (contract changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1096:13",
+    "postcondition not satisfied",
+    "host.looks() <= old(host).looks() + 2, host.dates() == old(host).dates(), drew(*old(page), *page, r.0.sender_idx),"
+   ],
+   [
+    "ports/wg/handshake.rs:1096:52",
+    "postcondition not satisfied",
+    "host.looks() <= old(host).looks() + 2, host.dates() == old(host).dates(), drew(*old(page), *page, r.0.sender_idx),"
+   ],
+   [
+    "ports/wg/tunn.rs:1215:20",
+    "assertion failed",
+    "assert(self.handshake.pending() =~= advance(s1, e).pending);"
+   ],
+   [
+    "ports/wg/tunn.rs:1216:20",
+    "assertion failed",
+    "assert(self.s() =~= self.state());"
+   ]
+  ]
+ },
+ "Review round 2, x23: the nanoseconds are rounded down to 2^24, so that a timestamp tells less of our clock": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:176:20",
+    "assertion failed",
+    "assert(octets@ =~= tai64n(stamp as nat));"
+   ]
+  ]
+ },
+ "Review round 2, x24: seconds and nanoseconds are added apart, and the carry is lost": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:178:20",
+    "assertion failed",
+    "assert(octets@ =~= tai64n(stamp as nat));"
+   ]
+  ]
+ },
+ "Review round 2, x25: the nanoseconds are written with the lowest octet first": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:180:20",
+    "assertion failed",
+    "assert(octets@ =~= tai64n(stamp as nat));"
+   ]
+  ]
+ },
+ "Review round 2, x26: data under any session takes the session made last into use": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1138:20",
+    "assertion failed",
+    "assert(self.s() =~= self.state());"
+   ]
+  ]
+ },
+ "Review round 2, x27: a retry keeps the index of the attempt that it repeats, which is forgotten": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1096:87",
+    "postcondition not satisfied",
+    "host.looks() <= old(host).looks() + 2, host.dates() == old(host).dates(), drew(*old(page), *page, r.0.sender_idx),"
+   ],
+   [
+    "ports/wg/handshake.rs:1097:13",
+    "postcondition not satisfied",
+    "self.offered(*old(self), r.0, host.drawn().last(), r.1@), self.state->InitSent_0.time_sent.t == host.clock(),"
+   ]
+  ]
+ },
+ "Review round 2, x28: the table is emptied when it has 65536 entries, to bound its memory": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:141:17",
+    "invariant not satisfied before loop",
+    "self.id().searching(g), g.used@.len() < 0x1_0000_0000, lock.pred() == self.id(), turn.holds(), !old(turn).holds(),"
+   ]
+  ]
+ },
+ "Review round 2, x29: after 16 numbers that are all in use the next one is taken as it is": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:148:37",
+    "precondition not satisfied",
+    "let tracked token = g.tokens.borrow_mut().insert(idx);"
+   ]
+  ]
+ },
+ "Review round 2, x30: a waiting packet that is longer than the MTU is thrown away, and the caller is told that no more wait": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1244:13",
+    "postcondition not satisfied",
+    "self.ready(*host), self.ran(*old(self), *old(host), *host),"
+   ],
+   [
+    "ports/wg/tunn.rs:1244:32",
+    "postcondition not satisfied",
+    "self.ready(*host), self.ran(*old(self), *old(host), *host),"
+   ]
+  ]
+ },
+ "Review round 2, x31: time_since_last_handshake goes by the last run of the timers and not by the clock (contracts changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/contracts.rs:370:9",
+    "postcondition not satisfied",
+    "r is Some ==> r->0 == elapsed(host.clock(), t.s().zero, t.s().clock) - t.s().established,"
+   ],
+   [
+    "ports/wg/contracts.rs:407:9",
+    "postcondition not satisfied",
+    "r.0 is Some ==> r.0->0 == elapsed(host.clock(), t.s().zero, t.s().clock) - t.s().established,"
+   ]
+  ]
+ },
+ "Review round 2, x34: the host's `now` may go back (contract of the trait changed along), so that a host can give the wall clock for it": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/contracts.rs:49:13",
+    "postcondition not satisfied",
+    "old(self).read() <= t, self.read() == t, t < 0x2000_0000_0000_0000 * 1_000_000_000, self.looked() == old(self).looked() + 1,"
+   ],
+   [
+    "ports/wg/time.rs:28:68",
+    "postcondition not satisfied",
+    "ensures host.clock() == i.t, i.t < super::host::horizon(), only_looked(*old(host), *host, 1), host.looks() == old(host).looks() + 1,"
+   ]
+  ]
+ },
+ "Review round 2, x35: the session in use is not dropped for its age, so that traffic goes on until another replaces it (the definition of what the timers leave changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/ring.rs:243:46",
+    "assertion failed",
+    "assert forall|i: int| 0 <= i < 8 implies ((#[trigger] w[i]) matches Some(z) ==> is_one(z, u[i] as nat, table, n)) by {"
+   ]
+  ]
+ },
+ "Added after review round 2: sixteen indices are made, the least is kept and the others are given back (contracts changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1211:13",
+    "precondition not satisfied",
+    "one_drawn(t1.journal, self.journal, e, packet.sender_idx);"
+   ],
+   [
+    "ports/wg/tunn.rs:1219:13",
+    "precondition not satisfied",
+    "initiated_after(t0, t1, *self, h0, h1, *host, e, packet);"
+   ]
+  ]
+ },
+ "Added after review round 2: the loss estimate also has room for the octets of what was lost: the type of a field that was there before": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/session.rs:1",
+    "surface/api.txt names what is not there: session.rs: pub struct ReceivingKeyCounterValidator { pub next: u64, pub receive_cnt: u64, pub bitmap: [u64; 128], }",
+    "// This Source Code Form is subject to the terms of the Mozilla Public"
+   ],
+   [
+    "ports/wg/session.rs:56",
+    "not as surface/api.txt has it: pub struct ReceivingKeyCounterValidator { pub next: u64, pub receive_cnt: (u64, Vec<u8>), pub bitmap: [u64; 128], }",
+    "pub struct ReceivingKeyCounterValidator {"
+   ]
+  ]
+ },
+ "Added after review round 2: a second way to make a tuning: `From` a number of seconds": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:144",
+    "not as surface/api.txt has it: impl From<u64> for TimerParams",
+    "impl From<u64> for TimerParams {"
+   ]
+  ]
+ },
+ "Added after review round 2: a secret can be copied: `Clone` is derived for StaticSecret": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/x25519.rs:21",
+    "not as surface/api.txt has it: #[derive(Clone, Copy)]",
+    "#[derive(Clone, Copy)]"
+   ]
+  ]
+ },
+ "Added after review round 2: a global variable": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/tunn.rs:338",
+    "a macro, a global variable or an attribute that gates.py does not list: static LAST:",
+    "pub exec static LAST: u64 = 0;"
+   ],
+   [
+    "ports/wg/tunn.rs:338",
+    "an item that does not begin a line: static",
+    "pub exec static LAST: u64 = 0;"
+   ],
+   [
+    "ports/wg/tunn.rs:338",
+    "not as surface/api.txt has it: pub exec static LAST: u64",
+    "pub exec static LAST: u64 = 0;"
+   ]
+  ]
+ },
+ "Added after review round 2: a public constant whose value is said nowhere else": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/packet.rs:181",
+    "`WgHandshakeResp::MAC` is public, and neither contracts.rs nor published.rs says what it is",
+    "pub const MAC: usize = 32;"
+   ],
+   [
+    "ports/wg/packet.rs:181",
+    "not as surface/api.txt has it: pub const MAC: usize",
+    "pub const MAC: usize = 32;"
+   ]
+  ]
+ },
+ "Added after review round 2: the time of day is asked for with every initiation, and not used": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1219:13",
+    "precondition not satisfied",
+    "fed_one(e, h1, *host);"
+   ]
+  ]
+ },
+ "Added after review round 2: a caller that asks for a handshake while one is under way gets nothing, and the retry is put off (contract changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:296:9",
+    "postcondition not satisfied",
+    "!force && old(t).s().trying is Some ==> r is None && *t == *old(t),"
+   ]
+  ]
+ },
+ "Added after review round 2: a preshared key that the caller sets is not kept while a handshake is under way (contracts changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/contracts.rs:332:9",
+    "postcondition not satisfied",
+    "t.done(*old(t))[0] == (Event::SetPsk { psk: if psk is Some { psk->Some_0.0@ } else { zeros(32) } }),"
+   ],
+   [
+    "ports/wg/contracts.rs:333:9",
+    "postcondition not satisfied",
+    "t.handshake.params.preshared_key == psk, t.timers.persistent_keepalive == old(t).timers.persistent_keepalive, t.timers.params == old(t).timers.params,"
+   ],
+   [
+    "ports/wg/run.rs:301:61",
+    "postcondition not satisfied",
+    "t.ready(*host), t.went(*old(t), *old(host), *host), answers(old(t).s(), op, t.done(*old(t)), got),"
+   ],
+   [
+    "ports/wg/run.rs:302:9",
+    "postcondition not satisfied",
+    "t.settings() == tuned(old(t).settings(), op),"
+   ]
+  ]
+ },
+ "Added after review round 2: stats() reads the clock until it has moved (contract changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:406:25",
+    "postcondition not satisfied",
+    "t.ready(*host), one_look(*old(host), *host), r.0 is Some == (t.s().current is Some),"
+   ]
+  ]
+ },
+ "Added after review round 2: a second way to make a tuning, behind a comment that looks like the beginning of one of several lines": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:145",
+    "not as surface/api.txt has it: impl From<u64> for TimerParams",
+    "impl From<u64> for TimerParams { fn from(s: u64) -> (p: TimerParams) { TimerParams::default() } }"
+   ]
+  ]
+ },
+ "Added after review round 2: a second way to make a tuning, in the middle of a line": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:144",
+    "an item that does not begin a line: impl",
+    "spec fn one() -> nat { 1 } impl From<u64> for TimerParams { fn from(s: u64) -> (p: TimerParams) { TimerParams::default() } }"
+   ]
+  ]
+ },
+ "Review round 3, y01: the ring has two places in use, not eight": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1012:107",
+    "postcondition not satisfied",
+    "slot == ring::slot_after(old(self).session_counter as int % 8, old(self).current as int % 8), self.session_counter as int % 8 == (slot + 1) % 8,"
+   ],
+   [
+    "ports/wg/tunn.rs:1012:13",
+    "postcondition not satisfied",
+    "slot == ring::slot_after(old(self).session_counter as int % 8, old(self).current as int % 8), self.session_counter as int % 8 == (slot + 1) % 8,"
+   ]
+  ]
+ },
+ "Review round 3, y02: the time of the next persistent keepalive is kept where the time of the last packet was, and the interval is still added to it (`Timers::wf` and the contract of `timer_tick` changed along)": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/wg/definitions.rs:741:9",
+    "postcondition not satisfied",
+    "t.wf() == ({"
+   ],
+   [
+    "ports/wg/published.rs:617:9",
+    "postcondition not satisfied",
+    "forall|i: int| 0 <= i < 9 ==> #[trigger] t.timers.timers@[i] <= t.timers.timers@[0],"
+   ],
+   [
+    "ports/wg/timers.rs:372:58",
+    "postcondition not satisfied",
+    "self.timers.same_settings(old(self).timers), no_new_time(old(self).timers, self.timers),"
+   ],
+   [
+    "ports/wg/tunn.rs:555:13",
+    "precondition not satisfied",
+    "nothing_kept(t.timers, t.journal.events());"
+   ]
+  ]
+ },
+ "Review round 3, y31: the responder leaves the tag of a first empty packet, with nonce 0, in the state `InitReceived` of the handshake, a public field, for the caller to send along with the response (`HandshakeState::wf` and two contracts changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/definitions.rs:613:9",
+    "postcondition not satisfied",
+    "a.wf(table) == ({"
+   ],
+   [
+    "ports/wg/published.rs:549:47",
+    "postcondition not satisfied",
+    "!(t.handshake.state is InitReceived), !(t.handshake.previous is InitReceived), t.s().gave_up == (t.handshake.state is Expired),"
+   ],
+   [
+    "ports/wg/published.rs:549:9",
+    "postcondition not satisfied",
+    "!(t.handshake.state is InitReceived), !(t.handshake.previous is InitReceived), t.s().gave_up == (t.handshake.state is Expired),"
+   ]
+  ]
+ },
+ "Review round 3, y32: after answering, the handshake stays in the state `InitReceived` with the last chaining key, from which both transport keys follow (`HandshakeState::wf` and two contracts changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/definitions.rs:613:9",
+    "postcondition not satisfied",
+    "a.wf(table) == ({"
+   ],
+   [
+    "ports/wg/published.rs:549:47",
+    "postcondition not satisfied",
+    "!(t.handshake.state is InitReceived), !(t.handshake.previous is InitReceived), t.s().gave_up == (t.handshake.state is Expired),"
+   ],
+   [
+    "ports/wg/published.rs:549:9",
+    "postcondition not satisfied",
+    "!(t.handshake.state is InitReceived), !(t.handshake.previous is InitReceived), t.s().gave_up == (t.handshake.state is Expired),"
+   ]
+  ]
+ },
+ "Review round 3, y03: after a jump ahead of 8192 or more the window is cleared, and the counter just taken is not marked in it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:245:13",
+    "postcondition not satisfied",
+    "r is Ok ==> self.receive_cnt == old(self).receive_cnt && self.marked(got.insert(counter as nat))"
+   ]
+  ]
+ },
+ "Review round 3, y04: a packet that comes late moves the end of the window back to it (contract of `mark_did_receive` changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/session.rs:245:13",
+    "postcondition not satisfied",
+    "r is Ok ==> self.receive_cnt == old(self).receive_cnt && self.marked(got.insert(counter as nat))"
+   ],
+   [
+    "ports/wg/session.rs:477:26",
+    "postcondition not satisfied",
+    "ensures r is Ok, self.is(model::taken(x, counter as nat)), self.receiving_index == old(self).receiving_index,"
+   ]
+  ]
+ },
+ "Review round 3, y05: the receiver looks at the limit only for the session in use, not for the one before": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:549:9",
+    "precondition not satisfied",
+    "self.receiving_counter_quick_check(counter, Ghost(x))?;"
+   ],
+   [
+    "ports/wg/session.rs:562:9",
+    "precondition not satisfied",
+    "self.receiving_counter_mark(counter, Ghost(x))?;"
+   ]
+  ]
+ },
+ "Review round 3, y06: a message with a counter at the limit ends its session at once, before anything shows that the peer sent it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1075:17",
+    "postcondition not satisfied",
+    "ensures match judge_data(old(self).s(), packet@) {"
+   ]
+  ]
+ },
+ "Review round 3, y07: a packet that the caller sends raw gives its number back: cover traffic is not to use up the counter (the port's own calls use the function under it)": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/contracts.rs:245:9",
+    "postcondition not satisfied",
+    "t.ready(*host), as_chosen(*old(t), *t), t.handshake.index_table.id() == old(t).handshake.index_table.id(),"
+   ],
+   [
+    "ports/wg/contracts.rs:251:83",
+    "postcondition not satisfied",
+    "!can_send(old(t).s()) ==> r == Err::<WgData, Packet>(p) && *t == *old(t), t.handshake == old(t).handshake, none_made(*old(t), *t),"
+   ],
+   [
+    "ports/wg/run.rs:301:25",
+    "postcondition not satisfied",
+    "t.ready(*host), t.went(*old(t), *old(host), *host), answers(old(t).s(), op, t.done(*old(t)), got),"
+   ],
+   [
+    "ports/wg/run.rs:301:9",
+    "postcondition not satisfied",
+    "t.ready(*host), t.went(*old(t), *old(host), *host), answers(old(t).s(), op, t.done(*old(t)), got),"
+   ],
+   [
+    "ports/wg/tunn.rs:805:13",
+    "postcondition not satisfied",
+    "can_send(old(self).s()) ==> (r matches Ok(d) && self.ok() && self.journal.did(old(self).journal, seq![Event::Send { from }])"
+   ]
+  ]
+ },
+ "Review round 3, y08: the nonce holds only the low 32 bits of the counter, for sending and for receiving": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/session.rs:497:13",
+    "postcondition not satisfied",
+    "old(self).sending_key_counter < message_limit() ==> (r matches Ok(d) && d@ == (Data {"
+   ],
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ],
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ]
+  ]
+ },
+ "Review round 3, y09: the limit is for packets that hold something: a keepalive goes out all the same, so that the peer does not give up": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:496:13",
+    "postcondition not satisfied",
+    "old(self).sending_key_counter >= message_limit() ==> r == Err::<WgData, Packet>(packet) && *self == *old(self),"
+   ]
+  ]
+ },
+ "Review round 3, y10: at the limit the send counter starts again at 0": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:496:13",
+    "postcondition not satisfied",
+    "old(self).sending_key_counter >= message_limit() ==> r == Err::<WgData, Packet>(packet) && *self == *old(self),"
+   ]
+  ]
+ },
+ "Review round 3, y11: two timestamps are compared part by part: a greater number of nanoseconds is enough": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:220:17",
+    "postcondition not satisfied",
+    "ensures r == (self.num() > other.num()),"
+   ]
+  ]
+ },
+ "Review round 3, y12: a new preshared key forgets the greatest timestamp, as if the peer were a new one (contract changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:665:20",
+    "assertion failed",
+    "assert(self.s() =~= self.state());"
+   ]
+  ]
+ },
+ "Review round 3, y13: a reset sets the stamper's start to now, and leaves the time of day that it began with": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:593:20",
+    "assertion failed",
+    "assert(self.s() =~= self.state());"
+   ]
+  ]
+ },
+ "Review round 3, y14: an initiation is stamped with the time of the last run of the timers, not with the clock (contracts changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1213:20",
+    "assertion failed",
+    "assert(can(s1, e));"
+   ],
+   [
+    "ports/wg/tunn.rs:1220:13",
+    "precondition not satisfied",
+    "fed_one(e, h1, *host);"
+   ]
+  ]
+ },
+ "Review round 3, y15: the stamper takes the steady clock to have started when the tunnel was opened: it does not read it (contracts changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:503:13",
+    "postcondition not satisfied",
+    "t.journal.events()[0] matches Event::Open { id, wall, steady, zero } && id == (Identity {"
+   ],
+   [
+    "ports/wg/tunn.rs:509:84",
+    "postcondition not satisfied",
+    "host.dates() == old(host).dates().push((t.journal.events()[0]->wall)), host.looks() == old(host).looks() + 2, t.journal.page@ == page,"
+   ]
+  ]
+ },
+ "Review round 3, y16: the time of day is cut to whole seconds when a tunnel is opened (contracts of the three constructors changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/contracts.rs:199:9",
+    "postcondition not satisfied",
+    "host.dates() == old(host).dates().push(t.journal.events()[0]->wall), host.looks() == old(host).looks() + 2,"
+   ],
+   [
+    "ports/wg/run.rs:576:9",
+    "precondition not satisfied",
+    "opened_more(setups, v.len() as int, t, h, h0, *host, opened, u);"
+   ]
+  ]
+ },
+ "Review round 3, y17: an empty packet goes out under the newest session, confirmed or not": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:757:13",
+    "postcondition not satisfied",
+    "can_send(old(self).s()) ==> (r matches Ok(d) && self.ok() && self.journal.did(old(self).journal, seq![Event::Send { from }])"
+   ],
+   [
+    "ports/wg/tunn.rs:791:13",
+    "precondition not satisfied",
+    "self.journal.act(Ghost(e));"
+   ]
+  ]
+ },
+ "Review round 3, y18: when the session in use is dropped for its age, another that is there takes its place, confirmed or not": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:614:21",
+    "precondition not satisfied",
+    "self.clocked(t0, h0, h1, e);"
+   ],
+   [
+    "ports/wg/timers.rs:631:254",
+    "assertion failed",
+    "proof { still_timely(t0.handshake, self.handshake, h0.clock(), h1.clock()); none_new(t0.handshake, self.handshake, h0.clock()); forgotten(t1.timers, t1.timers); assert(self.sees(u)) by { assert(self.handshake.pending() == t.pending); assert((State { seen: u.seen, sessions: u.sessions, made: u.made, past: u.past, ..self.state() }) =~= u); } }"
+   ]
+  ]
+ },
+ "Review round 3, y19: a data message takes its session into use before it is opened": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1075:17",
+    "postcondition not satisfied",
+    "ensures match judge_data(old(self).s(), packet@) {"
+   ]
+  ]
+ },
+ "Review round 3, y20: an index has 24 bits, so that the host can keep the number of a thread in the upper eight": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:135:9",
+    "decreases not satisfied at end of loop",
+    "loop"
+   ],
+   [
+    "ports/wg/index_table.rs:137:17",
+    "invariant not satisfied at end of loop body",
+    "self.id().searching(g), g.used@.len() < 0x1_0000_0000, lock.pred() == self.id(), turn.holds(), !old(turn).holds(),"
+   ],
+   [
+    "ports/wg/index_table.rs:156:17",
+    "precondition not satisfied",
+    "lock.unlock(g, Tracked(turn));"
+   ]
+  ]
+ },
+ "Review round 3, y21: if the number that was drawn is taken, the number after it is tried first, not a new random one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:137:17",
+    "invariant not satisfied at end of loop body",
+    "self.id().searching(g), g.used@.len() < 0x1_0000_0000, lock.pred() == self.id(), turn.holds(), !old(turn).holds(),"
+   ],
+   [
+    "ports/wg/index_table.rs:158:17",
+    "precondition not satisfied",
+    "lock.unlock(g, Tracked(turn));"
+   ]
+  ]
+ },
+ "Review round 3, y22: a cookie says that the peer dropped our message, so the index of that message is given back, while the attempt or the session that has it stays": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:216:9",
+    "precondition not satisfied",
+    "lock.unlock(g, Tracked(turn));"
+   ]
+  ]
+ },
+ "Review round 3, y23: a reset of one tunnel empties the table of indices: after a suspension all sessions are over anyway": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:216:9",
+    "precondition not satisfied",
+    "lock.unlock(g, Tracked(turn));"
+   ]
+  ]
+ },
+ "Review round 3, y24: a retry of a handshake uses the ephemeral key of the attempt that it repeats (contracts changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1217:13",
+    "precondition not satisfied",
+    "fed_one(e, h1, *host);"
+   ]
+  ]
+ },
+ "Review round 3, y25: an index is drawn and given back before an initiation is looked at, to see that there is one left": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:851:17",
+    "postcondition not satisfied",
+    "ensures self.handled(*old(self), *old(host), *host, Wire::Initiation(p@), r),"
+   ],
+   [
+    "ports/wg/tunn.rs:895:13",
+    "precondition not satisfied",
+    "one_drawn(t0.journal, self.journal, e, packet.sender_idx);"
+   ]
+  ]
+ },
+ "Review round 3, y26: when all timers start again, the tuning is the usual one (contracts of `Timers::clear` and `clear_all` changed along)": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/timers.rs:620:21",
+    "precondition not satisfied",
+    "timers_end(t0, t1, *self, h0, h1, *host, e, seq![Event::Restart { reading: host.clock() }], Err(WireGuardError::ConnectionExpired));"
+   ],
+   [
+    "ports/wg/timers.rs:638:25",
+    "precondition not satisfied",
+    "timers_end(t0, t1, *self, h0, h1, *host, e, seq![Event::Restart { reading: host.clock() }], Err(WireGuardError::ConnectionExpired));"
+   ],
+   [
+    "ports/wg/tunn.rs:1220:13",
+    "precondition not satisfied",
+    "initiated_after(t0, t1, *self, h0, h1, *host, e, packet);"
+   ],
+   [
+    "ports/wg/tunn.rs:578:36",
+    "postcondition not satisfied",
+    "ensures self.ready(*host), self.ran(*old(self), *old(host), *host), self.done(*old(self)) == seq![Event::Reset { reading: host.clock() }], self.stays(*old(self)),"
+   ]
+  ]
+ },
+ "Review round 3, y27: a response that does not open is told as one of a wrong key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:917:17",
+    "postcondition not satisfied",
+    "ensures self.handled(*old(self), *old(host), *host, Wire::Response(p@), r),"
+   ]
+  ]
+ },
+ "Review round 3, y28: a cookie is dropped when no attempt of ours is under way, and the caller is told that all is done": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:967:17",
+    "postcondition not satisfied",
+    "ensures self.handled(*old(self), *host, *host, Wire::CookieReply(p@), r),"
+   ]
+  ]
+ },
+ "Review round 3, y29: a restart of the timers leaves the time of the last session as it was (contracts of `Timers::clear` and `clear_all` changed along)": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/timers.rs:623:21",
+    "precondition not satisfied",
+    "self.restarted(t1, u, h1, *host);"
+   ],
+   [
+    "ports/wg/timers.rs:641:25",
+    "precondition not satisfied",
+    "self.restarted(t1, u, h1, *host);"
+   ],
+   [
+    "ports/wg/tunn.rs:1182:24",
+    "assertion failed",
+    "assert(self.s() =~= self.state());"
+   ],
+   [
+    "ports/wg/tunn.rs:591:20",
+    "assertion failed",
+    "assert(self.s() =~= self.state());"
+   ]
+  ]
+ },
+ "Review round 3, y30: the host may give an ephemeral key a second time, from a pool that it filled earlier (contract of the trait changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/contracts.rs:57:13",
+    "postcondition not satisfied",
+    "self.secrets() == old(self).secrets().push(s@), self.read() == old(self).read(), self.looked() == old(self).looked(), self.days() == old(self).days();"
+   ],
+   [
+    "ports/wg/x25519.rs:32:17",
+    "postcondition not satisfied",
+    "ensures host.drawn() == old(host).drawn().push(s@), host.clock() == old(host).clock(), host.looks() == old(host).looks(), host.dates() == old(host).dates(),"
+   ]
+  ]
+ },
+ "Added after review round 3: the ring has two places in use, and the coupling says nothing of whose turn it is to go (contracts changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/definitions.rs:529:9",
+    "postcondition not satisfied",
+    "t.turn_ok(m, made) == (in_turn(t.sessions@, m, t.session_counter as int % 8, made) && ring::searches(t.session_counter, made)),"
+   ],
+   [
+    "ports/wg/tunn.rs:1491:17",
+    "postcondition not satisfied",
+    "ensures may_go(self.s(), index_in(self.sessions@, slot)),"
+   ]
+  ]
+ },
+ "Added after review round 3: a new session takes the place of the one made just before it, if that one is not in use (contract changed along)": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1012:13",
+    "postcondition not satisfied",
+    "self.session_counter == ring::searched(old(self).session_counter, old(self).current),"
+   ],
+   [
+    "ports/wg/tunn.rs:889:13",
+    "precondition not satisfied",
+    "t0.room(slot as int);"
+   ],
+   [
+    "ports/wg/tunn.rs:898:13",
+    "precondition not satisfied",
+    "self.created(t0, x, self.s().sessions[packet.sender_idx], slot as int, gone);"
+   ],
+   [
+    "ports/wg/tunn.rs:947:13",
+    "precondition not satisfied",
+    "t0.room(slot as int);"
+   ],
+   [
+    "ports/wg/tunn.rs:954:13",
+    "precondition not satisfied",
+    "self.created(t0, x, self.s().sessions[p@.receiver], slot as int, gone);"
+   ]
+  ]
+ },
+ "Added after review round 3: the model says that the last four sessions stay (three do)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/ring.rs:160:9",
+    "postcondition not satisfied",
+    "index_in(v, slot_after(at, c)) matches Some(k) ==> m.contains_key(k) && m[k].nth + model::recent() < made"
+   ]
+  ]
+ },
+ "Added after review round 3: the model says that of the older sessions only the one in use stays (one that was in use before may stay too)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1492:17",
+    "postcondition not satisfied",
+    "ensures may_go(self.s(), index_in(self.sessions@, slot)),"
+   ]
+  ]
+ },
+ "Added after review round 3: a new session leaves the first octets of its key in the window, in the bits of counters that are still to come (three definitions changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/definitions.rs:672:9",
+    "postcondition not satisfied",
+    "w.is(got, next) == ({"
+   ],
+   [
+    "ports/wg/published.rs:574:9",
+    "postcondition not satisfied",
+    "t.sessions@[i] is Some ==> window_kept(t.sessions@[i]->0.receiving_key_counter, t.s().sessions[t.sessions@[i]->0.receiving_index.value], c),"
+   ]
+  ]
+ },
+ "Added after review round 3: a new tunnel keeps the first octet of the preshared key as the index of the last message, though there was none (`Handshake::wf` and a contract changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/definitions.rs:629:9",
+    "postcondition not satisfied",
+    "h.wf() == ({"
+   ],
+   [
+    "ports/wg/published.rs:541:9",
+    "postcondition not satisfied",
+    "t.handshake.cookies.last_mac1 is None ==> t.handshake.cookies.index == 0,"
+   ]
+  ]
+ },
+ "Added after review round 3: the number of the slot in use also counts, in its upper bits, how often the session changed (`Tunn::wf` and a contract changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/definitions.rs:536:9",
+    "postcondition not satisfied",
+    "t.wf() == ({"
+   ],
+   [
+    "ports/wg/published.rs:577:24",
+    "postcondition not satisfied",
+    "t.current < 8, t.s().current == if t.sessions@[t.current as int] is Some { Some(t.sessions@[t.current as int]->0.receiving_index.value) } else { None },"
+   ],
+   [
+    "ports/wg/published.rs:577:9",
+    "postcondition not satisfied",
+    "t.current < 8, t.s().current == if t.sessions@[t.current as int] is Some { Some(t.sessions@[t.current as int]->0.receiving_index.value) } else { None },"
+   ]
+  ]
+ },
+ "Added after review round 3: the time at which a keepalive is due is kept where the time of the packet was, and the wait is still added to it (`Timers::wf` changed along)": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/definitions.rs:741:9",
+    "postcondition not satisfied",
+    "t.wf() == ({"
+   ],
+   [
+    "ports/wg/published.rs:619:9",
+    "postcondition not satisfied",
+    "t.timers.want_keepalive is Some ==> t.timers.want_keepalive->0 <= t.timers.timers@[0],"
+   ],
+   [
+    "ports/wg/timers.rs:371:58",
+    "postcondition not satisfied",
+    "self.timers.same_settings(old(self).timers), no_new_time(old(self).timers, self.timers),"
+   ]
+  ]
+ },
+ "Added after review round 3: a peer that does not answer is given a minute more than the tuning says (`Timers::drawn` changed along)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/definitions.rs:748:9",
+    "postcondition not satisfied",
+    "t.drawn() == ({"
+   ],
+   [
+    "ports/wg/published.rs:621:80",
+    "postcondition not satisfied",
+    "within(t.timers.keepalive_timeout, t.timers.params.keepalive_timeout), within(t.timers.new_handshake_timeout, t.timers.params.new_handshake_timeout),"
+   ]
+  ]
+ },
+ "Added after review round 3: the claim does not say that the tunnels are ready for the next call when the driver is done": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:967:9",
+    "postcondition not satisfied",
+    "forall|j: int| 0 <= j < setups@.len() ==> (#[trigger] r.0@[j]).ready(*host),"
+   ]
+  ]
+ },
+ "Added after review round 3: assert(false) at the end of turn_put": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/ring.rs:215:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 3: assert(false) at the end of turn_room": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/ring.rs:174:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 3: assert(false) at the end of turn_kept": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/ring.rs:152:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 3: assert(false) at the end of slots_fixed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:597:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Review round 4, z01: the search for a slot begins at a number made of the first eight octets of the private key, so that every tunnel begins at another slot": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:502:13",
+    "postcondition not satisfied",
+    "t.ready(*host), t.journal.events().len() == 1, t.handshake.index_table == index_table,"
+   ],
+   [
+    "ports/wg/tunn.rs:511:13",
+    "postcondition not satisfied",
+    "t.session_counter == 0, t.current == 0, t.tx_bytes == 0, t.rx_bytes == 0, t.handshake.last_rtt is None,"
+   ]
+  ]
+ },
+ "Review round 4, z02: with an attempt the time is kept at which its retry is due, not the time at which it was sent, and the wait is still added to it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1097:71",
+    "postcondition not satisfied",
+    "self.offered(*old(self), r.0, host.drawn().last(), r.1@), self.state->InitSent_0.time_sent.t == host.clock(),"
+   ]
+  ]
+ },
+ "Review round 4, z03: one number is drawn for an index, and if it is taken the call waits until its owner gives it back, with the table's lock held (the loop is marked as one that need not end)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:124",
+    "a macro, a global variable or an attribute that gates.py does not list: #[verifier::exec_allows_no_decreases_clause",
+    "#[verifier::exec_allows_no_decreases_clause]"
+   ]
+  ]
+ },
+ "Review round 4, z04: the lock's guard is given up without giving the lock back, as if it had a `Drop` like the one of the standard library": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/lock.rs:64",
+    "the lock is not what surface/lock.txt says: `proof { turn.held = false; }`",
+    "proof { turn.held = false; }"
+   ]
+  ]
+ },
+ "Review round 4, z05: a second lock in front of the table's lock keeps the threads in line; whoever gives the lock back stands in line too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/lock.rs:30",
+    "the lock is not what surface/lock.txt says: `pub struct Mutex<T, P: RwLockPredicate<T>>(RwLock<T, P>, RwLock<(), Line>);`",
+    "pub struct Mutex<T, P: RwLockPredicate<T>>(RwLock<T, P>, RwLock<(), Line>);"
+   ]
+  ]
+ },
+ "Review round 4, z06: the responder leaves a first empty packet, with nonce 0, beside the generator of the jitter, a field that was there before, for the caller to send along with the response": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1",
+    "surface/api.txt names what is not there: tunn.rs: pub struct Tunn<R: Rng> { pub handshake: Handshake<R>, pub sessions: [Option<Session<R>>; 8], pub current: usize, pub session_counter: usize, pub packet_queue: VecDeque<Packet>, pub timers: T",
+    "// This Source Code Form is subject to the terms of the Mozilla Public"
+   ],
+   [
+    "ports/wg/tunn.rs:57",
+    "not as surface/api.txt has it: pub struct Jitter<R> { pub rng: R, pub then: Option<WgData> }",
+    "pub struct Jitter<R> { pub rng: R, pub then: Option<WgData> }"
+   ],
+   [
+    "ports/wg/tunn.rs:61",
+    "not as surface/api.txt has it: pub struct Tunn<R: Rng> { pub handshake: Handshake<R>, pub sessions: [Option<Session<R>>; 8], pub current: usize, pub session_counter: usize, pub packet_queue: VecDeque<Packet>, pub timers: Timers, pu",
+    "pub struct Tunn<R: Rng> {"
+   ]
+  ]
+ },
+ "Review round 4, z07: `Clone` is written by hand for the timers' tuning, and takes one deadline from the line above (`derive` had it right)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:449:13",
+    "postcondition not satisfied",
+    "ensures c.0 == *p, c.1 == *r, c.2 == *i, c.3 == *n, c.4 == *k, c.5 == *h,"
+   ]
+  ]
+ },
+ "Review round 4, z08: a counter among the last 64 is taken without a look at the window: so little reordering is normal": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/session.rs:215:17",
+    "postcondition not satisfied",
+    "ensures match r {"
+   ],
+   [
+    "ports/wg/session.rs:243:13",
+    "postcondition not satisfied",
+    "r is Ok <==> counter + window() >= old(self).next && !got.contains(counter as nat),"
+   ]
+  ]
+ },
+ "Review round 4, z09: after a jump ahead of 8192 or more, all counters that were passed over count as received": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:245:13",
+    "postcondition not satisfied",
+    "r is Ok ==> self.receive_cnt == old(self).receive_cnt && self.marked(got.insert(counter as nat))"
+   ]
+  ]
+ },
+ "Review round 4, z10: zeros at the end of a packet are taken for padding, and cut off before the caller gets it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ]
+  ]
+ },
+ "Review round 4, z11: Reject-After-Messages is 2^64 - 2^4 - 1, as in an earlier edition of the paper (the constant and what it ensures)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/session.rs:496:13",
+    "postcondition not satisfied",
+    "old(self).sending_key_counter >= message_limit() ==> r == Err::<WgData, Packet>(packet) && *self == *old(self),"
+   ],
+   [
+    "ports/wg/session.rs:548:9",
+    "precondition not satisfied",
+    "self.receiving_counter_quick_check(counter, Ghost(x))?;"
+   ],
+   [
+    "ports/wg/session.rs:561:9",
+    "precondition not satisfied",
+    "self.receiving_counter_mark(counter, Ghost(x))?;"
+   ]
+  ]
+ },
+ "Review round 4, z12: the limit is not asked of a keepalive that arrives: it holds nothing that could be replayed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:548:9",
+    "precondition not satisfied",
+    "self.receiving_counter_quick_check(counter, Ghost(x))?;"
+   ],
+   [
+    "ports/wg/session.rs:561:9",
+    "precondition not satisfied",
+    "self.receiving_counter_mark(counter, Ghost(x))?;"
+   ]
+  ]
+ },
+ "Review round 4, z13: the send counter goes up before it is compared with the limit (contract changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:772:28",
+    "assertion failed",
+    "assert(self.sessions =~= t0.sessions);"
+   ]
+  ]
+ },
+ "Review round 4, z14: the two counters of a session are kept in step: with each packet received, the send counter becomes the peer's next one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ]
+  ]
+ },
+ "Review round 4, z15: a session that is taken into use begins to send at 0": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1135:13",
+    "precondition not satisfied",
+    "ring::change(t0.sessions@, t0.timers.session_timers@, t0.handshake.index_table.id(), s0.sessions, slot as int, y, taken(x, m.counter as nat));"
+   ]
+  ]
+ },
+ "Review round 4, z16: a timestamp that is more than a day after the last one is taken, but not kept, so that a peer whose clock was wrong once is not locked out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:769:13",
+    "postcondition not satisfied",
+    "match judge_initiation(old(self).id(), old(self).latest(), packet@) {"
+   ]
+  ]
+ },
+ "Review round 4, z17: a reset sets the greatest timestamp to our own time, so that nothing recorded before it is taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:596:20",
+    "assertion failed",
+    "assert(self.s() =~= self.state());"
+   ]
+  ]
+ },
+ "Review round 4, z18: the time since the start is counted in 32 bits of milliseconds": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:164:17",
+    "postcondition not satisfied",
+    "ensures r@ == tai64n(self.date(host.clock())), host.clock() < horizon(), only_looked(*old(host), *host, 1),"
+   ]
+  ]
+ },
+ "Review round 4, z19: a random part of the jitter is taken off each timestamp, so that it tells less of our clock (contracts changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1211:20",
+    "assertion failed",
+    "assert(can(s1, e));"
+   ],
+   [
+    "ports/wg/tunn.rs:1218:13",
+    "precondition not satisfied",
+    "fed_one(e, h1, *host);"
+   ]
+  ]
+ },
+ "Review round 4, z20: the last four octets of a timestamp hold microseconds": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:176:20",
+    "assertion failed",
+    "assert(octets@ =~= tai64n(stamp as nat));"
+   ]
+  ]
+ },
+ "Review round 4, z21: the seconds are cut to 32 bits before the label is added": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:176:20",
+    "assertion failed",
+    "assert(octets@ =~= tai64n(stamp as nat));"
+   ]
+  ]
+ },
+ "Review round 4, z23: a cookie that answers our response takes the new session into use: the peer has seen the response": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:979:20",
+    "assertion failed",
+    "assert(self.state().current == s0.current);"
+   ]
+  ]
+ },
+ "Review round 4, z24: the response takes the index of our own older attempt, which is forgotten at that moment, and draws none (contracts changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:851:17",
+    "postcondition not satisfied",
+    "ensures self.handled(*old(self), *old(host), *host, Wire::Initiation(p@), r),"
+   ],
+   [
+    "ports/wg/tunn.rs:892:13",
+    "precondition not satisfied",
+    "one_drawn(t0.journal, self.journal, e, packet.sender_idx);"
+   ]
+  ]
+ },
+ "Review round 4, z25: the numbers for the indices of initiations are drawn from the tunnel's generator of jitter, which is at hand, and not from the table's": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/index_table.rs:186:17",
+    "precondition not satisfied",
+    "lock.unlock(g, Tracked(turn));"
+   ],
+   [
+    "ports/wg/tunn.rs:1211:13",
+    "precondition not satisfied",
+    "one_drawn(t1.journal, self.journal, e, packet.sender_idx);"
+   ]
+  ]
+ },
+ "Review round 4, z26: when the table has 65536 entries, a new index is given out without an entry, to bound the memory": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:158:17",
+    "precondition not satisfied",
+    "lock.unlock(g, Tracked(turn));"
+   ]
+  ]
+ },
+ "Review round 4, z27: a device with 65536 indices in use counts as full, and the program stops": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:130:13",
+    "precondition not satisfied",
+    "R::exhausted(&g.used);"
+   ]
+  ]
+ },
+ "Review round 4, z28: when 256 packets wait, the oldest makes room for a new one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1291:20",
+    "assertion failed",
+    "assert(self.s().waiting == self.state().waiting);"
+   ]
+  ]
+ },
+ "Review round 4, z29: a response to no attempt of ours is told as one with a wrong index": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:874:13",
+    "postcondition not satisfied",
+    "if !old(self).pending().contains_key(packet@.receiver) { r == Err::<Session<R>, WireGuardError>(WireGuardError::UnexpectedPacket) && *self == *old(self) } else {"
+   ]
+  ]
+ },
+ "Review round 4, z30: is_expired() says yes also of a tunnel that has not yet begun a handshake (contracts changed along)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:360:13",
+    "postcondition not satisfied",
+    "ensures r == t.s().gave_up,"
+   ]
+  ]
+ },
+ "Review round 4, z31: the host's `open` may give nothing although the message is good, for example when the engine that computes it is busy (contract of the trait changed along)": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/wg/contracts.rs:69:13",
+    "postcondition not satisfied",
+    "p is None ==> open(key@, nonce@, data@, aad@) is None;"
+   ],
+   [
+    "ports/wg/handshake.rs:113:13",
+    "postcondition not satisfied",
+    "ensures match open(key@, nonce(counter), data@, aad@) {"
+   ],
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ]
+  ]
+ },
+ "Review round 4, z32: a session that goes gives back the peer's index and not its own (`free_index` asks for less)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/index_table.rs:205:9",
+    "precondition not satisfied",
+    "lock.unlock(g, Tracked(turn));"
+   ]
+  ]
+ },
+ "Review round 4, z35: a new initiation of the peer is taken as a sign that it has the session of the one before, which is then taken into use": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:907:20",
+    "assertion failed",
+    "assert(self.s().established == self.state().established && self.s().current == self.state().current && self.s().waiting == self.state().waiting);"
+   ]
+  ]
+ },
+ "Review round 4, z36: the receiver's limit is the number after which a session is to be renewed, 2^60, and not the one after which nothing is taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/session.rs:531:13",
+    "postcondition not satisfied",
+    "match judge_under(x, packet@) {"
+   ]
+  ]
+ },
+ "Added after review round 4: the counter of octets received begins at a number made of the private key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:502:13",
+    "postcondition not satisfied",
+    "t.ready(*host), t.journal.events().len() == 1, t.handshake.index_table == index_table,"
+   ],
+   [
+    "ports/wg/tunn.rs:511:70",
+    "postcondition not satisfied",
+    "t.session_counter == 0, t.current == 0, t.tx_bytes == 0, t.rx_bytes == 0, t.handshake.last_rtt is None,"
+   ]
+  ]
+ },
+ "Added after review round 4: the counter of octets sent begins at a number made of the private key": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:502:13",
+    "postcondition not satisfied",
+    "t.ready(*host), t.journal.events().len() == 1, t.handshake.index_table == index_table,"
+   ],
+   [
+    "ports/wg/tunn.rs:511:53",
+    "postcondition not satisfied",
+    "t.session_counter == 0, t.current == 0, t.tx_bytes == 0, t.rx_bytes == 0, t.handshake.last_rtt is None,"
+   ]
+  ]
+ },
+ "Added after review round 4: an answer that goes out is counted with the length of an initiation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:903:13",
+    "precondition not satisfied",
+    "self.noted(t0, e, 92, 148);"
+   ]
+  ]
+ },
+ "Added after review round 4: a packet that the caller gets is not counted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1136:13",
+    "precondition not satisfied",
+    "self.noted(t0, e, 0, decapsulated_packet@.len() as usize);"
+   ]
+  ]
+ },
+ "Added after review round 4: the time that an answer took is told in microseconds": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:874:13",
+    "postcondition not satisfied",
+    "if !old(self).pending().contains_key(packet@.receiver) { r == Err::<Session<R>, WireGuardError>(WireGuardError::UnexpectedPacket) && *self == *old(self) } else {"
+   ]
+  ]
+ },
+ "Added after review round 4: an attempt's time is taken a second late, so that a quick answer still counts as one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1097:71",
+    "postcondition not satisfied",
+    "self.offered(*old(self), r.0, host.drawn().last(), r.1@), self.state->InitSent_0.time_sent.t == host.clock(),"
+   ]
+  ]
+ },
+ "Added after review round 4: an attempt keeps the time at which the tunnel was made": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:1097:71",
+    "postcondition not satisfied",
+    "self.offered(*old(self), r.0, host.drawn().last(), r.1@), self.state->InitSent_0.time_sent.t == host.clock(),"
+   ]
+  ]
+ },
+ "Added after review round 4: the times of the packets are kept in whole seconds": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:372:58",
+    "postcondition not satisfied",
+    "self.timers.same_settings(old(self).timers), no_new_time(old(self).timers, self.timers),"
+   ],
+   [
+    "ports/wg/timers.rs:373:13",
+    "postcondition not satisfied",
+    "forall|n: TimerName| #[trigger] self.timers.at(n) == if n == timer_name { old(self).timers.at(TimeCurrent) }"
+   ]
+  ]
+ },
+ "Added after review round 4: the search for a slot goes eight further with each session, so that its upper bits count something else": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1013:13",
+    "postcondition not satisfied",
+    "self.session_counter == ring::searched(old(self).session_counter, old(self).current),"
+   ]
+  ]
+ },
+ "Added after review round 4: a reset begins the search for a slot at 0 again": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:578:148",
+    "postcondition not satisfied",
+    "ensures self.ready(*host), self.ran(*old(self), *old(host), *host), self.done(*old(self)) == seq![Event::Reset { reading: host.clock() }], self.stays(*old(self)),"
+   ],
+   [
+    "ports/wg/tunn.rs:578:17",
+    "postcondition not satisfied",
+    "ensures self.ready(*host), self.ran(*old(self), *old(host), *host), self.done(*old(self)) == seq![Event::Reset { reading: host.clock() }], self.stays(*old(self)),"
+   ]
+  ]
+ },
+ "Added after review round 4: the claim does not say what the counters hold": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:666:9",
+    "postcondition not satisfied",
+    "t.rx_bytes == (octets_shaken(t.journal.events()) + octets_got(t.journal.sent@@)) as int % (usize::MAX + 1),"
+   ]
+  ]
+ },
+ "Added after review round 4: the claim does not say since when something is wanted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:634:48",
+    "precondition not satisfied",
+    "if let Some(x) = t.timers.want_handshake { shown_is(es, x as nat); }"
+   ]
+  ]
+ },
+ "Added after review round 4: the claim counts a time as shown that the clock has not shown": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:651:13",
+    "precondition not satisfied",
+    "shown_is(es.drop_last(), x);"
+   ]
+  ]
+ },
+ "Added after review round 4: the claim does not bound the search for a slot": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:579:55",
+    "postcondition not satisfied",
+    "t.session_counter <= t.s().made + t.s().made, t.s().made + t.s().made <= usize::MAX ==> t.s().made <= t.session_counter,"
+   ],
+   [
+    "ports/wg/published.rs:579:9",
+    "postcondition not satisfied",
+    "t.session_counter <= t.s().made + t.s().made, t.s().made + t.s().made <= usize::MAX ==> t.s().made <= t.session_counter,"
+   ]
+  ]
+ },
+ "Added after review round 4: the claim does not say that an attempt was sent before now": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:556:9",
+    "postcondition not satisfied",
+    "t.handshake.state is InitSent ==> t.s().steady <= t.handshake.state->InitSent_0.time_sent.t <= h.clock(),"
+   ],
+   [
+    "ports/wg/published.rs:557:9",
+    "postcondition not satisfied",
+    "t.handshake.previous is InitSent ==> t.s().steady <= t.handshake.previous->InitSent_0.time_sent.t <= h.clock(),"
+   ]
+  ]
+ },
+ "Added after review round 4: the claim does not say when a new attempt was sent": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/wg/published.rs:454:9",
+    "postcondition not satisfied",
+    "if b.done(a).len() > 0 && b.done(a).last() is Initiate {"
+   ],
+   [
+    "ports/wg/published.rs:512:9",
+    "postcondition not satisfied",
+    "b.handshake.state is InitSent ==> b.handshake.state == a.handshake.state || ("
+   ]
+  ]
+ },
+ "Added after review round 4: the claim does not bound the time that the last answer took": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:558:9",
+    "postcondition not satisfied",
+    "t.handshake.last_rtt is Some ==> t.s().steady + t.handshake.last_rtt->0 * 1_000_000 <= h.clock(),"
+   ]
+  ]
+ },
+ "Added after review round 4: the contract of a reset lets it move the search for a slot": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:313:9",
+    "postcondition not satisfied",
+    "none_made(*old(t), *t),"
+   ]
+  ]
+ },
+ "Added after review round 4: a header is copied with the counter 0 (`Clone` written by hand)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:449:68",
+    "postcondition not satisfied",
+    "ensures c.0 == *p, c.1 == *r, c.2 == *i, c.3 == *n, c.4 == *k, c.5 == *h,"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of goes_on": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/notes.rs:79:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of counted_more": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/notes.rs:104:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of nothing_counted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/notes.rs:60:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of nothing_kept": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/notes.rs:137:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of shown_more": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/notes.rs:193:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of time_set": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/notes.rs:164:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of session_time_set": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/notes.rs:144:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of forgotten": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/notes.rs:154:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of clock_on": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/timers.rs:343:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of searched_once": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/ring.rs:114:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of still_timely": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:336:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of tried_then": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:526:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of round_trip_fits": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/handshake.rs:342:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of Tunn::noted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:485:16",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of Tunn::starts": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1438:16",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of Tunn::restarted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1486:16",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of times_fixed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:635:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of shown_is": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:658:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of counts_fixed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:669:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of octets_fixed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/published.rs:684:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of tunnel_statistics": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:413:24",
+    "assertion failed",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "Added after review round 4: assert(false) at the end of copied": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/contracts.rs:452:12",
+    "assertion failed",
+    "assert(false);"
+   ]
+  ]
+ },
+ "F1: upstream's choice of the slot, as at the pin": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1011:96",
+    "postcondition not satisfied",
+    "*self == (Tunn { session_counter: self.session_counter, ..*old(self) }), slot < 8, slot != old(self).current as int % 8,"
+   ],
+   [
+    "ports/wg/tunn.rs:1012:13",
+    "postcondition not satisfied",
+    "slot == ring::slot_after(old(self).session_counter as int % 8, old(self).current as int % 8), self.session_counter as int % 8 == (slot + 1) % 8,"
+   ]
+  ]
+ },
+ "F1: upstream's choice with the slot guarantee weakened": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/wg/tunn.rs:1013:13",
+    "postcondition not satisfied",
+    "self.session_counter == ring::searched(old(self).session_counter, old(self).current),"
+   ]
+  ]
+ },
+ "F1, fixed in another way: step over the slot first, then take it": {
+  "errors": 0,
+  "at": []
+ }
+}

@@ -1,0 +1,9 @@
+# Names without a definition. No axiom speaks of them: every clause holds for any functions of these types.
+crypto.rs:hash       uninterp  BLAKE2s: the host computes it
+crypto.rs:mac        uninterp  keyed BLAKE2s, 16 octets: the host computes it
+crypto.rs:hmac       uninterp  HMAC-BLAKE2s: the host computes it
+crypto.rs:dh         uninterp  X25519: the host computes it
+crypto.rs:public_of  uninterp  the public key of an X25519 private key: the host computes it
+crypto.rs:seal       uninterp  ChaCha20Poly1305: the host computes it
+crypto.rs:open       uninterp  ChaCha20Poly1305, opening: the host computes it
+crypto.rs:xopen      uninterp  XChaCha20Poly1305, opening: the host computes it

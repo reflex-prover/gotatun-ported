@@ -1,0 +1,180 @@
+errors.rs: pub enum WireGuardError { DestinationBufferTooSmall, IncorrectPacketLength, UnexpectedPacket, WrongPacketType, WrongIndex, WrongKey, InvalidTai64nTimestamp, WrongTai64nTimestamp, InvalidMac, InvalidAeadTag, InvalidCounter, DuplicateCounter, InvalidPacket, NoCurrentSession, LockFailed, ConnectionExpired, }
+exec_bridge.rs: pub fn theorem_exec_wg<R: Rng, H: Host>(host: &mut H, indices: R, setups: Vec<Setup<R>>, ops: Vec<(usize, Op)>) -> (r: (Vec<Tunn<R>>, Vec<Got>, Ghost<Trace<H, R>>, Ghost<Draws<R>>, IndexTable<R>, Tracked<Receipt>))
+handshake.rs: pub(super) const LABEL_MAC1: [u8; 8]
+handshake.rs: pub(super) const LABEL_COOKIE: [u8; 8]
+handshake.rs: pub(super) exec const ZERO_PRESHARED_KEY: [u8; 32]
+handshake.rs: pub(super) const INITIAL_CHAIN_KEY: [u8; 32]
+handshake.rs: pub(super) const INITIAL_CHAIN_HASH: [u8; 32]
+handshake.rs: pub struct Tai64N { pub secs: u64, pub nano: u32, }
+handshake.rs: pub struct TimeStamper { pub duration_at_start: Duration, pub instant_at_start: Instant, }
+handshake.rs: impl TimeStamper
+handshake.rs: const TAI64_BASE: u64
+handshake.rs: impl Tai64N
+handshake.rs: pub struct NoiseParams { pub static_public: x25519::PublicKey, pub static_private: x25519::StaticSecret, pub peer_static_public: x25519::PublicKey, pub static_shared: x25519::SharedSecret, pub sending_mac1_key: [u8; 32], pub preshared_key: Option<PresharedKey>, }
+handshake.rs: pub struct HandshakeInitSentState<R: Rng> { pub local_index: Index<R>, pub hash: [u8; 32], pub chaining_key: [u8; 32], pub ephemeral_private: x25519::ReusableSecret, pub time_sent: Instant, }
+handshake.rs: pub enum HandshakeState<R: Rng> { None, InitSent(HandshakeInitSentState<R>), InitReceived { hash: [u8; 32], chaining_key: [u8; 32], peer_ephemeral_public: x25519::PublicKey, peer_index: u32, }, Expired, }
+handshake.rs: impl<R: Rng> HandshakeState<R>
+handshake.rs: pub struct Handshake<R: Rng> { pub params: NoiseParams, pub index_table: IndexTable<R>, pub previous: HandshakeState<R>, pub state: HandshakeState<R>, pub cookies: Cookies, pub last_handshake_timestamp: Tai64N, pub stamper: TimeStamper, pub last_rtt: Option<u32>, }
+handshake.rs: pub struct Cookies { pub last_mac1: Option<[u8; 16]>, pub index: u32, pub write_cookie: Option<[u8; 16]>, }
+handshake.rs: impl Cookies
+handshake.rs: pub struct HalfHandshake { pub peer_index: u32, pub peer_static_public: [u8; 32], }
+handshake.rs: pub fn parse_handshake_anon<H: Host>( static_private: &x25519::StaticSecret, static_public: &x25519::PublicKey, packet: &WgHandshakeInit, ) -> (r: Result<HalfHandshake, WireGuardError>)
+handshake.rs: impl NoiseParams
+handshake.rs: impl<R: Rng> Handshake<R>
+index_table.rs: pub type Page = GhostPointsTo<int, Seq<(nat, u32)>>;
+index_table.rs: pub struct Table<R: Rng> { pub rng: R, pub used: HashSet<u32>, pub tokens: Tracked<GhostSetAuth<u32>>, pub book: Tracked<GhostMapAuth<int, Seq<(nat, u32)>>>, pub observed: Tracked<GhostVarAuth<Seq<u32>>>, }
+index_table.rs: pub type Receipt = GhostVar<Seq<u32>>;
+index_table.rs: pub struct Tokens { pub used: Loc, pub book: Loc, pub observation: Loc, pub before: Seq<u32>, pub pages: nat }
+index_table.rs: impl Tokens
+index_table.rs: impl<R: Rng> RwLockPredicate<Table<R>> for Tokens
+index_table.rs: pub struct IndexTable<R: Rng>(pub Arc<Mutex<Table<R>, Tokens>>)
+index_table.rs: pub struct Index<R: Rng> { pub value: u32, pub table: IndexTable<R>, pub token: Tracked<GhostSingleton<u32>>, }
+index_table.rs: impl<R: Rng> IndexTable<R>
+index_table.rs: impl<R: Rng> IndexTable<R>
+index_table.rs: pub fn new_index(&self, Tracked(turn): Tracked<&mut Turn>, Tracked(page): Tracked<&mut Page>) -> (r: Index<R>)
+index_table.rs: pub fn next_id(rng: &mut R) -> (v: u32)
+index_table.rs: pub fn from_rng(rng: R, Ghost(pages): Ghost<nat>) -> (r: (IndexTable<R>, Tracked<GhostSubmap<int, Seq<(nat, u32)>>>, Tracked<Receipt>))
+index_table.rs: pub fn in_use(&self, value: u32, Tracked(held): Tracked<Option<&GhostSingleton<u32>>>, Tracked(turn): Tracked<&mut Turn>) -> (r: bool)
+index_table.rs: impl<R: Rng> IndexTable<R>
+index_table.rs: pub fn clone(&self) -> (t: Self)
+index_table.rs: impl<R: Rng> Index<R>
+index_table.rs: pub fn value(&self) -> (v: u32)
+journal.rs: pub type Log = Seq<Entry<P>>;
+journal.rs: pub struct Journal { pub log: Tracked<GLog<P>>, pub received: Tracked<GHist<Seq<Input>>>, pub sent: Tracked<GHist<Msg>>, pub input: Tracked<IoRec<Seq<Input>>>, pub output: Tracked<IoRec<Msg>>, pub page: Tracked<Page>, }
+journal.rs: impl Journal
+mod.rs: pub mod bytes;
+mod.rs: pub mod contracts;
+mod.rs: pub mod definitions;
+mod.rs: pub mod errors;
+mod.rs: pub mod exec_bridge;
+mod.rs: pub mod handshake;
+mod.rs: pub mod host;
+mod.rs: pub mod index_table;
+mod.rs: pub mod journal;
+mod.rs: pub mod lock;
+mod.rs: pub mod notes;
+mod.rs: pub mod packet;
+mod.rs: pub mod psk;
+mod.rs: pub mod published;
+mod.rs: pub mod ring;
+mod.rs: pub mod run;
+mod.rs: pub mod session;
+mod.rs: pub mod time;
+mod.rs: pub mod timers;
+mod.rs: pub mod tunn;
+mod.rs: pub mod x25519;
+packet.rs: pub struct Packet { pub buf: Vec<u8> }
+packet.rs: impl View for Packet
+packet.rs: impl Packet
+packet.rs: pub fn new() -> (p: Packet)
+packet.rs: pub fn len(&self) -> (n: usize)
+packet.rs: pub fn is_empty(&self) -> (b: bool)
+packet.rs: pub struct WgHandshakeInit { pub sender_idx: u32, pub unencrypted_ephemeral: [u8; 32], pub encrypted_static: [u8; 48], pub timestamp: [u8; 28], pub mac1: [u8; 16], pub mac2: [u8; 16], }
+packet.rs: pub struct WgHandshakeResp { pub sender_idx: u32, pub receiver_idx: u32, pub unencrypted_ephemeral: [u8; 32], pub encrypted_nothing: [u8; 16], pub mac1: [u8; 16], pub mac2: [u8; 16], }
+packet.rs: pub struct WgCookieReply { pub receiver_idx: u32, pub nonce: [u8; 24], pub encrypted_cookie: [u8; 32] }
+packet.rs: #[derive(Clone, Copy)]
+packet.rs: pub struct WgDataHeader { pub receiver_idx: u32, pub counter: u64 }
+packet.rs: pub struct WgData { pub header: WgDataHeader, pub encrypted_encapsulated_packet_and_tag: Vec<u8> }
+packet.rs: impl View for WgHandshakeInit
+packet.rs: type V = Initiation;
+packet.rs: impl View for WgHandshakeResp
+packet.rs: type V = Response;
+packet.rs: impl View for WgCookieReply
+packet.rs: type V = CookieReply;
+packet.rs: impl View for WgData
+packet.rs: type V = Data;
+packet.rs: pub enum WgKind { HandshakeInit(WgHandshakeInit), HandshakeResp(WgHandshakeResp), CookieReply(WgCookieReply), Data(WgData) }
+packet.rs: impl View for WgKind
+packet.rs: type V = Wire;
+packet.rs: impl WgData
+packet.rs: pub fn is_keepalive(&self) -> (b: bool)
+packet.rs: impl WgHandshakeInit
+packet.rs: pub const LEN: usize
+packet.rs: pub fn new() -> (p: Self)
+packet.rs: impl WgHandshakeResp
+packet.rs: pub const LEN: usize
+packet.rs: pub fn new(sender_idx: u32, receiver_idx: u32, unencrypted_ephemeral: [u8; 32]) -> (p: Self)
+psk.rs: #[derive(Clone, Copy)]
+psk.rs: pub struct PresharedKey(pub [u8; 32])
+psk.rs: impl View for PresharedKey
+psk.rs: impl PresharedKey
+psk.rs: pub fn new(bytes: [u8; 32]) -> (k: Self)
+psk.rs: pub fn as_bytes(&self) -> (b: &[u8; 32])
+ring.rs: pub type Ring<R> = Seq<Option<Session<R>>>;
+run.rs: pub struct Setup<R> { pub secret: StaticSecret, pub peer: PublicKey, pub psk: Option<PresharedKey>, pub keepalive: Option<u16>, pub jitter: R }
+run.rs: pub enum Op { Incoming(WgKind), Outgoing { packet: Packet, mtu: u16 }, Raw(Packet), Queued { mtu: u16 }, Timers, Initiate { force: bool }, Reset, SetKey(StaticSecret), SetPsk(Option<PresharedKey>), SetKeepalive(Option<u16>), SetParams(TimerParams), }
+run.rs: pub enum Got { Handled(TunnResult), Sent(Option<WgKind>), Unsent(Packet), Ran(Result<Option<WgKind>, WireGuardError>), Nothing, }
+run.rs: pub struct Draws<R> { pub dice: R, pub places: Seq<Seq<nat>> }
+run.rs: pub struct Trace<H, R: Rng> { pub opened: Seq<Event>, pub hosts: Seq<H>, pub states: Seq<Seq<State>>, pub did: Seq<Seq<Event>>, pub tunnels: Seq<Seq<Tunn<R>>>, }
+run.rs: pub fn call<R: Rng, H: Host>(t: &mut Tunn<R>, op: Op, host: &mut H) -> (got: Got)
+session.rs: pub(super) exec const REJECT_AFTER_MESSAGES: u64
+session.rs: pub struct Session<R: Rng> { pub receiving_index: Index<R>, pub sending_index: u32, pub receiver: [u8; 32], pub sender: [u8; 32], pub sending_key_counter: u64, pub receiving_key_counter: ReceivingKeyCounterValidator, }
+session.rs: pub(super) const WORD_SIZE: u64
+session.rs: pub(super) const N_WORDS: u64
+session.rs: pub(super) const N_BITS: u64
+session.rs: pub struct ReceivingKeyCounterValidator { pub next: u64, pub receive_cnt: u64, pub bitmap: [u64; 128], }
+session.rs: impl ReceivingKeyCounterValidator
+session.rs: impl<R: Rng> Session<R>
+time.rs: pub type Duration = u128;
+time.rs: #[derive(Clone, Copy)]
+time.rs: pub struct Instant { pub t: u128 }
+time.rs: impl Instant
+time.rs: #[derive(Clone, Copy)]
+time.rs: pub struct RangeInclusive { pub start: Duration, pub end: Duration }
+time.rs: impl RangeInclusive
+timers.rs: pub(super) const REKEY_AFTER_TIME: Duration
+timers.rs: pub(super) const REJECT_AFTER_TIME: Duration
+timers.rs: pub(super) const REKEY_ATTEMPT_TIME: Duration
+timers.rs: pub(super) const REKEY_TIMEOUT: Duration
+timers.rs: pub(super) const KEEPALIVE_TIMEOUT: Duration
+timers.rs: pub(super) const COOKIE_EXPIRATION_TIME: Duration
+timers.rs: pub(super) const MAX_JITTER: Duration
+timers.rs: #[derive(Clone, Copy)]
+timers.rs: pub enum TimerName { TimeCurrent, TimeSessionEstablished, TimeLastHandshakeStarted, TimeLastPacketReceived, TimeLastPacketSent, TimeLastDataPacketReceived, TimeLastDataPacketSent, TimeCookieReceived, TimePersistentKeepalive, }
+timers.rs: pub use self::TimerName::*;
+timers.rs: impl TimerName
+timers.rs: #[derive(Clone, Copy)]
+timers.rs: pub struct TimerParams { pub keepalive_timeout: RangeInclusive, pub new_handshake_timeout: RangeInclusive, pub rekey_timeout: RangeInclusive, pub rekey_after_time: RangeInclusive, }
+timers.rs: impl TimerParams
+timers.rs: pub fn default() -> (p: Self)
+timers.rs: pub struct Timers { pub is_initiator: bool, pub time_started: Instant, pub timers: [Duration; 9], pub session_timers: [Duration; 8], pub want_keepalive: Option<Duration>, pub want_handshake: Option<Duration>, pub persistent_keepalive: Option<Duration>, pub persistent_keepalive_due: bool, pub params: TimerParams, pub keepalive_timeout: Duration, pub new_handshake_timeout: Duration, pub rekey_timeout: Duration, pub rekey_after_time: Duration, }
+timers.rs: impl Timers
+timers.rs: impl<R: Rng> Tunn<R>
+timers.rs: pub fn update_timers<H: Host>(&mut self, host: &mut H) -> (r: Result<Option<WgKind>, WireGuardError>)
+timers.rs: pub fn time_since_last_handshake<H: Host>(&self, host: &mut H) -> (r: Option<Duration>)
+timers.rs: pub fn has_active_session<H: Host>(&self, host: &mut H) -> (r: bool)
+timers.rs: pub fn persistent_keepalive(&self) -> (r: Option<u16>)
+timers.rs: pub fn timer_params(&self) -> (p: &TimerParams)
+timers.rs: pub fn dangerously_set_timer_params(&mut self, params: TimerParams)
+timers.rs: pub fn set_persistent_keepalive(&mut self, seconds: Option<u16>)
+tunn.rs: pub(super) const MAX_QUEUE_DEPTH: usize
+tunn.rs: pub(super) const N_SESSIONS: usize
+tunn.rs: pub enum TunnResult { Done, Err(WireGuardError), WriteToNetwork(WgKind), WriteToTunnel(Packet), }
+tunn.rs: pub struct Tunn<R: Rng> { pub handshake: Handshake<R>, pub sessions: [Option<Session<R>>; 8], pub current: usize, pub session_counter: usize, pub packet_queue: VecDeque<Packet>, pub timers: Timers, pub tx_bytes: usize, pub rx_bytes: usize, pub jitter_rng: R, pub journal: Journal, pub turn: Tracked<Turn>, }
+tunn.rs: pub ghost struct Settings { pub every: Option<Duration>, pub params: TimerParams, pub shared: Option<PresharedKey> }
+tunn.rs: impl<R: Rng> Tunn<R>
+tunn.rs: pub fn new_with_rng<H: Host>( static_private: x25519::StaticSecret, peer_static_public: x25519::PublicKey, preshared_key: Option<PresharedKey>, persistent_keepalive: Option<u16>, index_table: IndexTable<R>, jitter_rng: R, host: &mut H, Tracked(page): Tracked<Page>, ) -> (t: Self)
+tunn.rs: pub fn is_expired(&self) -> (b: bool)
+tunn.rs: pub fn reset<H: Host>(&mut self, host: &mut H)
+tunn.rs: pub fn set_static_private<H: Host>( &mut self, static_private: x25519::StaticSecret, static_public: x25519::PublicKey, host: &H, )
+tunn.rs: pub fn set_preshared_key<H: Host>(&mut self, preshared_key: Option<PresharedKey>, host: &H)
+tunn.rs: pub fn preshared_key(&self) -> (k: Option<&PresharedKey>)
+tunn.rs: pub fn handle_outgoing_packet<H: Host>( &mut self, packet: Packet, tun_mtu: u16, Ghost(from): Ghost<From>, host: &mut H, ) -> (r: Option<WgKind>)
+tunn.rs: pub fn encapsulate_with_session<H: Host>(&mut self, packet: Packet, Ghost(from): Ghost<From>) -> (r: Result<WgData, Packet>)
+tunn.rs: pub fn handle_incoming_packet<H: Host>(&mut self, packet: WgKind, host: &mut H) -> (r: TunnResult)
+tunn.rs: pub fn decapsulate_with_session<H: Host>( &mut self, packet: WgData, ) -> (r: Result<Packet, WireGuardError>)
+tunn.rs: pub fn format_handshake_initiation<H: Host>( &mut self, force_resend: bool, host: &mut H, ) -> (r: Option<WgHandshakeInit>)
+tunn.rs: pub fn next_queued_packet<H: Host>( &mut self, tun_mtu: u16, host: &mut H, ) -> (r: Option<WgKind>)
+tunn.rs: pub fn stats<H: Host>(&self, host: &mut H) -> (r: (Option<Duration>, usize, usize, Option<u32>))
+tunn.rs: impl<R: Rng> Tunn<R>
+x25519.rs: pub struct StaticSecret(pub [u8; 32])
+x25519.rs: pub type ReusableSecret = StaticSecret;
+x25519.rs: pub struct PublicKey(pub [u8; 32])
+x25519.rs: pub struct SharedSecret(pub [u8; 32])
+x25519.rs: impl View for StaticSecret
+x25519.rs: impl View for PublicKey
+x25519.rs: impl View for SharedSecret
+x25519.rs: impl StaticSecret
+x25519.rs: impl PublicKey
+x25519.rs: pub fn from_secret<H: Host>(secret: &StaticSecret) -> (p: PublicKey)
+x25519.rs: impl SharedSecret

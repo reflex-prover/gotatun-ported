@@ -1,0 +1,10 @@
+# Relative to src. The host contracts use these symbols from the mounted model.
+# diff.sh runs the Host implementation in diff.rs against the upstream peer.
+protocol/WireGuard/crypto.rs:hash       uninterp  BLAKE2s in handshake transcripts (Host::b2s_hash)
+protocol/WireGuard/crypto.rs:mac        uninterp  handshake MACs (Host::b2s_keyed_mac_16)
+protocol/WireGuard/crypto.rs:hmac       uninterp  key derivation (Host::b2s_hmac and b2s_hmac2)
+protocol/WireGuard/crypto.rs:dh         uninterp  shared secrets for handshakes (Host::x25519)
+protocol/WireGuard/crypto.rs:public_of  uninterp  public keys of peers and attempts (Host::x25519_public)
+protocol/WireGuard/crypto.rs:seal       uninterp  outgoing ciphertext and tag length (Host::seal)
+protocol/WireGuard/crypto.rs:open       uninterp  authentication, plaintext and length (Host::open)
+protocol/WireGuard/crypto.rs:xopen      uninterp  cookie authentication and length (Host::xopen)

@@ -1,0 +1,5 @@
+1 ports/wg/journal.rs: GHist::<Msg>::new
+1 ports/wg/journal.rs: GHist::<Seq<Input>>::new
+1 ports/wg/journal.rs: GLog::<P>::new
+1 ports/wg/journal.rs: IoRec::<Msg>::new
+1 ports/wg/journal.rs: IoRec::<Seq<Input>>::new

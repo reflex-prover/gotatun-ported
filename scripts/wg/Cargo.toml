@@ -1,0 +1,33 @@
+[package]
+name = "wg-reflex-diff"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "diff"
+path = "diff.rs"
+
+[[bin]]
+name = "recovery"
+path = "recovery.rs"
+
+# `mock_instant` is upstream's own feature: its steady clock is one that a test sets.
+[dependencies]
+gotatun-noise = { path = "../../third_party/wg/gotatun-noise", features = ["ring", "mock_instant"] }
+gotatun-packet = { path = "../../third_party/wg/gotatun-packet" }
+gotatun-crypto = { path = "../../third_party/wg/gotatun-crypto", default-features = false, features = ["ring"] }
+blake2 = "0.11"
+chacha20poly1305 = "0.11.0"
+hmac = "0.13.0"
+mock_instant = "0.6"
+rand10 = { package = "rand", version = "0.10" }
+zerocopy = "0.8.27"
+
+[profile.dev]
+debug = 0
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[workspace]
