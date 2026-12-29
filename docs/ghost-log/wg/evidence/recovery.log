@@ -1,0 +1,19 @@
+tree 8d650d7758315fbea18df1212d184597b36c773b
+gotatun @ 5cd41ce414c4bfb805f58f29cebc8f2eac9e73ee
+    Finished `dev` profile [unoptimized] target(s) in 0.41s
+     Running `TMP/gotatun/target-rec/debug/recovery`
+R1 an initiation is sent again: as documented
+R2 the attempt ends after 90 seconds: as documented
+R3 packets wait: as documented
+R4 an old session is dropped: as documented
+R5 no new session for nine minutes: as documented
+R6 late and repeated data: as documented
+R7 a wrong bit: as documented
+R8 an initiation again: as documented
+R9 a message for nobody here: as documented
+R10 a cookie: as documented
+R11 a new session in time: as documented
+R12 a reset, a new key: as documented
+R13 two handshakes at once: as documented
+F1 responder sent before confirmation on the first session and switched on the eighth replacement
+exit=0 wall=0s

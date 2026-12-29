@@ -1,0 +1,37 @@
+--- a/boringtun/src/noise/session.rs
++++ b/boringtun/src/noise/session.rs
+@@ -326,4 +326,34 @@
+         assert!(c.mark_did_receive(N_BITS * 3 + 71).is_err());
+         assert!(c.mark_did_receive(N_BITS * 3 + 72).is_err());
+     }
++
++    /// The lead: nothing stops the send counter at Reject-After-Messages (2^64 - 2^13 - 1), and it wraps.
++    #[test]
++    fn lead_send_counter_has_no_limit() {
++        use std::convert::TryInto;
++        const REJECT_AFTER_MESSAGES: u64 = u64::MAX - (1 << 13);
++        let (a, b) = ([1u8; 32], [2u8; 32]);
++        let tx = Session::new(1, 2, a, b);
++        let rx = Session::new(2, 1, b, a);
++        let counter = |m: &[u8]| u64::from_le_bytes(m[8..16].try_into().unwrap());
++        let (mut one, mut two, mut three, mut out) = ([0u8; 64], [0u8; 64], [0u8; 64], [0u8; 64]);
++        let first = tx.format_packet_data(b"first", &mut one).to_vec();
++        assert_eq!(counter(&first), 0);
++
++        tx.sending_key_counter.store(REJECT_AFTER_MESSAGES, Ordering::Relaxed);
++        let late = tx.format_packet_data(b"late!", &mut two).to_vec();
++        assert_eq!(counter(&late), REJECT_AFTER_MESSAGES);
++        let m = PacketData { receiver_idx: 2, counter: counter(&late), encrypted_encapsulated_packet: &late[16..] };
++        assert_eq!(rx.receive_packet_data(m, &mut out).unwrap(), b"late!");
++        println!("sent and received at the limit: {}", REJECT_AFTER_MESSAGES);
++
++        tx.sending_key_counter.store(u64::MAX, Ordering::Relaxed);
++        assert_eq!(counter(tx.format_packet_data(b"last!", &mut two)), u64::MAX);
++        let again = tx.format_packet_data(b"again", &mut three).to_vec();
++        assert_eq!(counter(&again), 0);
++        // the same key and nonce: the two texts differ by what their ciphertexts differ by
++        let x: Vec<u8> = (0..5).map(|i| first[16 + i] ^ again[16 + i] ^ b"first"[i]).collect();
++        assert_eq!(x, b"again");
++        println!("after 2^64 packets the counter is 0 again, under the same key");
++    }
+ }

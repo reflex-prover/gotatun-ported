@@ -1,0 +1,62 @@
+tree 8d650d7758315fbea18df1212d184597b36c773b
+Verus
+  Version: 0.2026.12.27.fb52791
+  Profile: release
+  Platform: linux_x86_64
+  Toolchain: 1.100.1-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+
+reflex src/protocol and scripts SHA-256 cd412ebbe314029c4c1e00941c07649978528d772919987a385938b8d44099de
+case 8d650d7758315fbea18df1212d184597b36c773b
+gates: 22 files, 5 handle sites, 7 token sites, 180 parts, 0 errors
+verification results:: 681 verified, 0 errors
+2301 functions
+## wg: 12 steps (vocabulary: inv `::tunn::impl&%\d+::(ok|ready|taking)$`, growth ['log_grows', 'ran', 'did'], send ['sent_gains', 'sent_same'], recv ['recvd_gains', 'recvd_same'])
+
+| step | inv | growth | send | recv | where |
+|---|---|---|---|---|---|
+| `dangerously_set_timer_params` | `ok` | `did` | `sent_gains` | `recvd_gains` | `src/ports/wg/timers.rs:822` |
+| `set_persistent_keepalive` | `ok` | `did` | `sent_gains` | `recvd_gains` | `src/ports/wg/timers.rs:838` |
+| `update_timers` | `ready` | `ran` | `sent_gains` | `recvd_gains` | `src/ports/wg/timers.rs:527` |
+| `decapsulate_with_session` | `ok` | `did` | `sent_gains` | `recvd_gains` | `src/ports/wg/tunn.rs:1070` |
+| `encapsulate_with_session` | `ok` | `did` | `sent_gains` | `recvd_gains` | `src/ports/wg/tunn.rs:754` |
+| `format_handshake_initiation` | `ready` | `ran` | `sent_gains` | `recvd_gains` | `src/ports/wg/tunn.rs:1147` |
+| `handle_incoming_packet` | `ready` | `ran` | `sent_gains` | `recvd_gains` | `src/ports/wg/tunn.rs:806` |
+| `handle_outgoing_packet` | `ready` | `ran` | `sent_gains` | `recvd_gains` | `src/ports/wg/tunn.rs:690` |
+| `next_queued_packet` | `ready` | `ran` | `sent_gains` | `recvd_gains` | `src/ports/wg/tunn.rs:1237` |
+| `reset` | `ready` | `ran` | `sent_gains` | `recvd_gains` | `src/ports/wg/tunn.rs:576` |
+| `set_preshared_key` | `ready` | `did` | `sent_gains` | `recvd_gains` | `src/ports/wg/tunn.rs:653` |
+| `set_static_private` | `ready` | `ran` | `sent_gains` | `recvd_gains` | `src/ports/wg/tunn.rs:599` |
+
+I/O-like definitions the postconditions reach: arrow_InitSent_0, can_send, initiator_sends, io_ok, outputs, present, recvd_gains, responder_sends, sender_of, sends, sends_between, sent, sent_at, sent_between, sent_gains, sent_or_waits, told, wire_len
+
+step contracts: no new gap (0 listed)
+audit surface matches the index (369 items, 101 roots, 32 entry points, 21 host-trait methods)
+wg: StateMatch format ok (21 fields: 17 code, 4 replay, 0 mixed)
+| `State` field | Source | View reads | Tie | Clauses, when, relation |
+|---|---|---|---|---|
+| `open` | code | `true` | | |
+| `id` | code | `self.handshake.id()` | | |
+| `wall` | code | `self.handshake.stamper.duration_at_start as nat` | | |
+| `steady` | code | `self.handshake.stamper.instant_at_start.t as nat` | | |
+| `zero` | code | `self.timers.time_started.t as nat` | | |
+| `clock` | code | `self.timers.at(TimeCurrent)` | | |
+| `seen` | replay | `self.s().seen` | `state_match` | `seen`: when: always; relation: at most the last reading of the host's clock (`ready`). |
+| `latest` | code | `self.handshake.latest()` | | |
+| `pending` | code | `self.handshake.pending()` | | |
+| `trying` | code | `self.handshake.trying()` | | |
+| `began` | code | `self.timers.at(TimeLastHandshakeStarted)` | | |
+| `sessions` | replay | `self.s().sessions` | `state_match` | `sessions`: when: always; relation: the slots hold these sessions, each once, and `session_timers` says when each was made (`held`); `session_counter` goes round the slots, so that the older ones come first (`in_turn`). |
+| `current` | code | `index_in(self.sessions@, self.current as int % 8)` | | |
+| `made` | replay | `self.s().made` | `state_match` | `made`: when: always; relation: `session_counter` went one or two on for each (`searches`), and `in_turn` bounds how long ago each was made. |
+| `established` | code | `self.timers.at(TimeSessionEstablished)` | | |
+| `gave_up` | code | `self.handshake.state is Expired` | | |
+| `asked` | code | `self.handshake.cookies.asked()` | | |
+| `cookie` | code | `self.handshake.cookies.cookie()` | | |
+| `cookie_at` | code | `self.timers.at(TimeCookieReceived)` | | |
+| `waiting` | code | `octets(self.packet_queue@)` | | |
+| `past` | replay | `self.s().past` | `state_match` | `past`: when: always; relation: none in the code; it is what the properties speak of. |
+trusted manifest ok: 8 trusted items in 8 lines, all listed with a reason
+trusted manifest ok: 8 trusted items in 8 lines, all listed with a reason
+ghost fields: 11 in 1 cases, every one with a kind
+io boundary: 2 record fields, 2 extensions, 1 fresh records, 18 calls of listed crossings, 0 raw hand-overs, 0 row-tagged readings over 1 case(s) (wg); not yet on IoRec: none; no violation
+exit=0 wall=70s

@@ -1,0 +1,28 @@
+tree 8d650d7758315fbea18df1212d184597b36c773b
+gotatun @ 5cd41ce414c4bfb805f58f29cebc8f2eac9e73ee
+verification results:: 681 verified, 0 errors
+   Compiling wg-reflex-diff v0.1.0 (WORK/gotatun/reflex/cases/gotatun-ported/scripts/wg)
+    Finished `dev` profile [unoptimized] target(s) in 1.31s
+TimerParams::default and PresharedKey::new/as_bytes agree
+paired R1 an initiation is sent again: as documented {"handle_incoming_packet": 4, "handle_outgoing_packet": 2, "update_timers": 2}, host only 0
+paired R2 the attempt ends after 90 seconds: as documented {"handle_outgoing_packet": 2, "next_queued_packet": 1, "update_timers": 91}, host only 0
+paired R3 packets wait: as documented {"handle_incoming_packet": 259, "handle_outgoing_packet": 300, "next_queued_packet": 257}, host only 0
+paired R4 an old session is dropped: as documented {"format_handshake_initiation": 1, "handle_incoming_packet": 4, "handle_outgoing_packet": 2, "update_timers": 2}, host only 0
+paired R5 no new session for nine minutes: as documented {"format_handshake_initiation": 1, "handle_incoming_packet": 3, "update_timers": 1}, host only 0
+paired R6 late and repeated data: as documented {"format_handshake_initiation": 1, "handle_incoming_packet": 14, "handle_outgoing_packet": 8300}, host only 0
+paired R7 a wrong bit: as documented {"format_handshake_initiation": 1, "handle_incoming_packet": 16, "handle_outgoing_packet": 1}, host only 139
+paired R8 an initiation again: as documented {"format_handshake_initiation": 2, "handle_incoming_packet": 3}, host only 0
+paired R9 a message for nobody here: as documented {"format_handshake_initiation": 5, "handle_incoming_packet": 6, "set_preshared_key": 1, "set_static_private": 1}, host only 1
+paired R10 a cookie: as documented {"format_handshake_initiation": 5, "handle_incoming_packet": 11, "update_timers": 2}, host only 2
+paired R11 a new session in time: as documented {"format_handshake_initiation": 2, "handle_incoming_packet": 10, "handle_outgoing_packet": 3, "update_timers": 10}, host only 0
+paired R12 a reset, a new key: as documented {"format_handshake_initiation": 1, "handle_incoming_packet": 5, "handle_outgoing_packet": 3, "reset": 1, "set_preshared_key": 1, "set_static_private": 1}, host only 0
+paired R13 two handshakes at once: as documented {"format_handshake_initiation": 2, "handle_incoming_packet": 12, "handle_outgoing_packet": 6}, host only 0
+paired direct decapsulation {"decapsulate_with_session": 7, "format_handshake_initiation": 1, "handle_incoming_packet": 2, "handle_outgoing_packet": 1, "reset": 1}, host only 0
+paired F1 exclusions: two query fields on 38 steps, no replies omitted
+parse_handshake_anon: 2 successes, 2 refusals
+theorem_exec_wg: 2 tunnels, 1 shared table, 4 distinct live indices; live table queries agree
+T7 external drop: upstream released 1 standalone and 2 tunnel indices, port retained all 3, both retained 2 survivor indices
+Seen { calls: 4046787, runs: 20000, entries: {"dangerously_set_timer_params": 8033, "encapsulate_with_session": 758108, "format_handshake_initiation": 119682, "handle_incoming_packet": 2574868, "handle_outgoing_packet": 211412, "next_queued_packet": 88879, "reset": 5994, "set_persistent_keepalive": 8024, "set_preshared_key": 22400, "set_static_private": 6075, "update_timers": 243312}, queries: 3345308, index_queries: 20423341, texts: 861693, data: 995669, inits: 165448, responses: 101381, with_cookie: 60582, errors: {"ConnectionExpired": 6808, "DuplicateCounter": 975049, "InvalidAeadTag": 51000, "InvalidCounter": 51082, "NoCurrentSession": 45714, "UnexpectedPacket": 109846, "WrongIndex": 67628, "WrongKey": 14605, "WrongTai64nTimestamp": 158371}, host_cookies: 66127, host_errors: {"InvalidMac": 31037, "InvalidPacket": 1173}, host_drops: 394, left_out_calls: 644596, left_out_runs: 9, longest: 27984 }
+host only: 98337 replies, 394 drops
+upstream and the port agree on 4046787 tunnel calls in 20000 random runs; F1 slot selection: 644596 calls left out, 9 runs left before their end
+exit=0 wall=145s
